@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "waymarks": [
+    {
+      "id": "wm-quiet-morning",
+      "mood": "restorative",
+      "inward": {
+        "en": "What would feel like rest to me today, not just stopping?",
+        "ja": "今日のわたしにとって、ただ止まることではない「休み」とは何だろう。",
+        "id": "Seperti apa rasanya istirahat bagiku hari ini, bukan sekadar berhenti?"
+      },
+      "outward": {
+        "en": "If it feels right, offer someone a few unhurried minutes: a cup of tea together, a slow walk, or a call with no agenda.",
+        "ja": "よければ、誰かに急がない数分を差し出してみる。一緒にお茶を飲む、ゆっくり歩く、用件のない電話をかける。",
+        "id": "Kalau terasa pas, berikan beberapa menit tanpa terburu-buru kepada seseorang: minum teh bersama, berjalan pelan, atau menelepon tanpa agenda."
+      },
+      "outwardAtHome": {
+        "en": "Make a warm drink slowly, and drink it without a screen.",
+        "ja": "温かい飲みものをゆっくりいれて、画面を見ずに飲む。",
+        "id": "Buat minuman hangat dengan pelan, lalu minum tanpa layar."
+      }
+    },
+    {
+      "id": "wm-kind-voice",
+      "mood": "restorative",
+      "inward": {
+        "en": "How have I been speaking to myself lately?",
+        "ja": "最近、わたしは自分にどんな言葉をかけているだろう。",
+        "id": "Bagaimana caraku berbicara kepada diriku sendiri akhir-akhir ini?"
+      },
+      "outward": {
+        "en": "You might say one gentle, true sentence to someone who seems tired.",
+        "ja": "疲れていそうな誰かに、やさしくて本当のひとことを伝えてみる。",
+        "id": "Mungkin kamu bisa mengucapkan satu kalimat lembut dan tulus kepada seseorang yang tampak lelah."
+      },
+      "outwardAtHome": {
+        "en": "Write that same sentence to yourself, and read it once aloud.",
+        "ja": "同じひとことを自分に宛てて書き、一度だけ声に出して読む。",
+        "id": "Tulis kalimat yang sama untuk dirimu sendiri, lalu bacakan sekali dengan lantang."
+      }
+    },
+    {
+      "id": "wm-window-sky",
+      "mood": "restorative",
+      "inward": {
+        "en": "When did I last notice something beautiful without trying to keep it?",
+        "ja": "最後に、何かを残そうとせず、ただ美しいと気づいたのはいつだろう。",
+        "id": "Kapan terakhir kali aku memperhatikan sesuatu yang indah tanpa berusaha menyimpannya?"
+      },
+      "outward": {
+        "en": "If a moment allows, point out something lovely to someone nearby: the light, a plant, a sound.",
+        "ja": "機会があれば、近くの誰かに美しいものを伝えてみる。光、植物、音など。",
+        "id": "Jika ada kesempatan, tunjukkan sesuatu yang indah kepada orang di dekatmu: cahaya, tanaman, atau suara."
+      },
+      "outwardAtHome": {
+        "en": "Look out of a window for one minute, and name three things you see.",
+        "ja": "一分間窓の外を眺めて、見えるものを三つ言葉にする。",
+        "id": "Pandangi luar jendela selama satu menit, lalu sebutkan tiga hal yang kamu lihat."
+      }
+    },
+    {
+      "id": "wm-enough-today",
+      "mood": "restorative",
+      "inward": {
+        "en": "What did I carry today that I can set down for the night?",
+        "ja": "今日抱えていたもので、今夜は下ろしてよいものは何だろう。",
+        "id": "Apa yang kubawa hari ini yang bisa kuletakkan untuk malam ini?"
+      },
+      "outward": {
+        "en": "You might take one small task off someone else’s evening, without being asked.",
+        "ja": "頼まれていなくても、誰かの夜から小さな用事を一つ引き受けてみる。",
+        "id": "Mungkin kamu bisa mengambil satu tugas kecil dari malam orang lain, tanpa diminta."
+      },
+      "outwardAtHome": {
+        "en": "Tidy one small corner, so tomorrow begins a little lighter.",
+        "ja": "小さな一角を片づけて、明日を少し軽く始められるようにする。",
+        "id": "Rapikan satu sudut kecil, supaya esok dimulai sedikit lebih ringan."
+      }
+    },
+    {
+      "id": "wm-breath-before",
+      "mood": "restorative",
+      "inward": {
+        "en": "Where in my body am I holding today’s hurry?",
+        "ja": "今日の慌ただしさを、体のどこに抱えているだろう。",
+        "id": "Di bagian tubuhku yang mana aku menyimpan ketergesaan hari ini?"
+      },
+      "outward": {
+        "en": "Before you answer someone next, take one slow breath and let them finish.",
+        "ja": "次に誰かに答える前に、ゆっくり一呼吸して、相手が話し終えるのを待つ。",
+        "id": "Sebelum menjawab seseorang berikutnya, tarik satu napas pelan dan biarkan mereka selesai bicara."
+      },
+      "outwardAtHome": {
+        "en": "Let your shoulders drop, and breathe out longer than you breathe in, three times.",
+        "ja": "肩の力を抜き、吸うより長く吐く呼吸を三回する。",
+        "id": "Turunkan bahumu, lalu embuskan napas lebih panjang daripada menariknya, tiga kali."
+      }
+    },
+    {
+      "id": "wm-unspoken-thanks",
+      "mood": "neighborly",
+      "inward": {
+        "en": "What gratitude have I left unspoken lately?",
+        "ja": "最近、言わずにいる感謝はあるだろうか。",
+        "id": "Rasa terima kasih apa yang belum sempat kuucapkan akhir-akhir ini?"
+      },
+      "outward": {
+        "en": "Share a brief, sincere note of thanks with someone whose quiet effort often goes unnoticed.",
+        "ja": "目立たない努力を続けている誰かに、短く心からの感謝を伝えてみる。",
+        "id": "Sampaikan ucapan terima kasih yang singkat dan tulus kepada seseorang yang usahanya sering tak terlihat."
+      },
+      "outwardAtHome": {
+        "en": "Write that thanks down, even if you never send it.",
+        "ja": "送らないとしても、その感謝を書きとめる。",
+        "id": "Tuliskan ucapan terima kasih itu, meski tidak pernah kamu kirim."
+      }
+    },
+    {
+      "id": "wm-quiet-listening",
+      "mood": "neighborly",
+      "inward": {
+        "en": "Have I been rushing through conversations without really listening?",
+        "ja": "本当に聴かないまま、会話を急いでいなかっただろうか。",
+        "id": "Apakah aku terburu-buru dalam percakapan tanpa benar-benar mendengarkan?"
+      },
+      "outward": {
+        "en": "In your next conversation, you might put your phone away and ask one question you truly want the answer to.",
+        "ja": "次の会話では、スマートフォンをしまって、本当に答えを知りたい質問を一つしてみる。",
+        "id": "Dalam percakapan berikutnya, mungkin kamu bisa menyimpan ponsel dan menanyakan satu hal yang benar-benar ingin kamu ketahui jawabannya."
+      },
+      "outwardAtHome": {
+        "en": "Listen to one voice you like, a song, a recording or the radio, without doing anything else.",
+        "ja": "好きな声を一つ、歌でも録音でもラジオでも、ほかのことをせずに聴く。",
+        "id": "Dengarkan satu suara yang kamu sukai, lagu, rekaman, atau radio, tanpa melakukan hal lain."
+      }
+    },
+    {
+      "id": "wm-greeting",
+      "mood": "neighborly",
+      "inward": {
+        "en": "Whom do I pass every day without really seeing?",
+        "ja": "毎日すれ違いながら、ちゃんと見ていない人は誰だろう。",
+        "id": "Siapa yang kulewati setiap hari tanpa benar-benar melihatnya?"
+      },
+      "outward": {
+        "en": "If it feels comfortable, greet one of them by looking up and smiling, or with a simple “good morning”.",
+        "ja": "気が向けば、そのうちの一人に顔を上げて微笑むか、「おはようございます」と声をかけてみる。",
+        "id": "Kalau terasa nyaman, sapa salah satu dari mereka dengan menatap dan tersenyum, atau dengan “selamat pagi” sederhana."
+      },
+      "outwardAtHome": {
+        "en": "Think of someone you often pass, and silently wish them a good day.",
+        "ja": "よくすれ違う誰かを思い浮かべて、心の中でよい一日を願う。",
+        "id": "Ingat seseorang yang sering kamu lewati, lalu diam-diam doakan harinya baik."
+      }
+    },
+    {
+      "id": "wm-share-a-little",
+      "mood": "neighborly",
+      "inward": {
+        "en": "What do I have a little more of than I need?",
+        "ja": "わたしが少し多めに持っているものは何だろう。",
+        "id": "Apa yang kumiliki sedikit lebih banyak daripada yang kubutuhkan?"
+      },
+      "outward": {
+        "en": "You might share a small portion of it: some food, a book, an umbrella, or your time.",
+        "ja": "その一部を分けてみる。食べもの、本、傘、あるいは時間を少し。",
+        "id": "Mungkin kamu bisa membagikan sebagian kecilnya: sedikit makanan, sebuah buku, payung, atau waktumu."
+      },
+      "outwardAtHome": {
+        "en": "Set aside one thing you no longer use, ready to give away someday.",
+        "ja": "もう使っていないものを一つ選び、いつか誰かに譲れるよう取りのけておく。",
+        "id": "Sisihkan satu barang yang tidak lagi kamu pakai, siap diberikan suatu hari nanti."
+      }
+    },
+    {
+      "id": "wm-remembered",
+      "mood": "neighborly",
+      "inward": {
+        "en": "Who has been on my mind, and why?",
+        "ja": "最近、誰のことが心に浮かぶだろう。それはなぜだろう。",
+        "id": "Siapa yang akhir-akhir ini ada di pikiranku, dan mengapa?"
+      },
+      "outward": {
+        "en": "If it feels safe and welcome, let someone know you thought of them, in a word or two.",
+        "ja": "安心できて喜ばれそうなら、あなたのことを思い出したと、ひとことふたこと伝えてみる。",
+        "id": "Jika terasa aman dan akan disambut baik, beri tahu seseorang bahwa kamu teringat padanya, dengan satu dua kata."
+      },
+      "outwardAtHome": {
+        "en": "Write down one good memory of someone, just for yourself.",
+        "ja": "誰かとのよい思い出を一つ、自分のためだけに書きとめる。",
+        "id": "Tuliskan satu kenangan baik tentang seseorang, hanya untuk dirimu sendiri."
+      }
+    },
+    {
+      "id": "wm-small-repair",
+      "mood": "service",
+      "inward": {
+        "en": "What small thing around me is broken, untidy or forgotten?",
+        "ja": "身のまわりで、壊れていたり、散らかっていたり、忘れられていたりする小さなものは何だろう。",
+        "id": "Hal kecil apa di sekitarku yang rusak, berantakan, atau terlupakan?"
+      },
+      "outward": {
+        "en": "You might fix, tidy or return one shared thing: a chair, a door that sticks, a shelf in a common space.",
+        "ja": "みんなで使うものを一つ、直したり、整えたり、元に戻したりしてみる。椅子、引っかかる扉、共用の棚など。",
+        "id": "Mungkin kamu bisa memperbaiki, merapikan, atau mengembalikan satu barang bersama: kursi, pintu yang macet, rak di ruang bersama."
+      },
+      "outwardAtHome": {
+        "en": "Mend or tidy one thing at home that you have been meaning to.",
+        "ja": "家で、気になっていたものを一つ繕うか、整える。",
+        "id": "Perbaiki atau rapikan satu barang di rumah yang sudah lama ingin kamu urus."
+      }
+    },
+    {
+      "id": "wm-litter",
+      "mood": "service",
+      "inward": {
+        "en": "Which places do I share with others without thinking about it?",
+        "ja": "意識せずに、誰かと分かち合っている場所はどこだろう。",
+        "id": "Tempat mana saja yang kubagi dengan orang lain tanpa kusadari?"
+      },
+      "outward": {
+        "en": "If you pass through one of them today, you might pick up a piece of litter and leave it a little better.",
+        "ja": "今日そのどこかを通るなら、ごみを一つ拾って、少しだけよくしておく。",
+        "id": "Jika hari ini kamu melewati salah satunya, mungkin kamu bisa memungut satu sampah dan meninggalkannya sedikit lebih baik."
+      },
+      "outwardAtHome": {
+        "en": "Sort or take out what can be recycled, with care.",
+        "ja": "資源ごみを、ていねいに分けるか出す。",
+        "id": "Pilah atau keluarkan barang yang bisa didaur ulang, dengan cermat."
+      }
+    },
+    {
+      "id": "wm-ask-help",
+      "mood": "service",
+      "inward": {
+        "en": "Is there help I keep refusing, or forgetting to ask for?",
+        "ja": "断り続けている助けや、頼み忘れている助けはあるだろうか。",
+        "id": "Adakah bantuan yang terus kutolak, atau lupa kuminta?"
+      },
+      "outward": {
+        "en": "You might ask someone for a small help today. Letting others give is a kindness too.",
+        "ja": "今日、誰かに小さな手助けを頼んでみる。人に与える機会を差し出すのも、思いやりの一つ。",
+        "id": "Mungkin kamu bisa meminta bantuan kecil kepada seseorang hari ini. Memberi kesempatan orang lain untuk memberi juga sebuah kebaikan."
+      },
+      "outwardAtHome": {
+        "en": "Write down one thing you could ask for when the time is right.",
+        "ja": "時が来たら頼めそうなことを、一つ書きとめる。",
+        "id": "Tuliskan satu hal yang bisa kamu minta saat waktunya tepat."
+      }
+    },
+    {
+      "id": "wm-skill-offer",
+      "mood": "service",
+      "inward": {
+        "en": "What am I quietly good at?",
+        "ja": "わたしが静かに得意としていることは何だろう。",
+        "id": "Apa yang diam-diam kukuasai dengan baik?"
+      },
+      "outward": {
+        "en": "If an opening comes, offer that skill in a small way: explaining something, carrying something, cooking a little extra.",
+        "ja": "機会があれば、その得意を小さく差し出してみる。何かを説明する、運ぶのを手伝う、少し多めに料理する。",
+        "id": "Jika ada kesempatan, tawarkan keahlian itu dengan cara kecil: menjelaskan sesuatu, membantu membawa barang, atau memasak sedikit lebih banyak."
+      },
+      "outwardAtHome": {
+        "en": "Write a short how-to of something you know well, in case it helps someone one day.",
+        "ja": "よく知っていることの短い手順を書いておく。いつか誰かの役に立つかもしれない。",
+        "id": "Tulis petunjuk singkat tentang sesuatu yang kamu kuasai, siapa tahu suatu hari berguna bagi seseorang."
+      }
+    },
+    {
+      "id": "wm-water-plants",
+      "mood": "service",
+      "inward": {
+        "en": "What living thing depends a little on me?",
+        "ja": "わたしを少し頼りにしている生きものは何だろう。",
+        "id": "Makhluk hidup apa yang sedikit bergantung padaku?"
+      },
+      "outward": {
+        "en": "You might tend something living that is shared: a plant in a common space, a bird bath, a street tree.",
+        "ja": "みんなのものである生きものの世話を少ししてみる。共用の場所の植物、水浴び場、街路樹など。",
+        "id": "Mungkin kamu bisa merawat makhluk hidup milik bersama: tanaman di ruang bersama, tempat minum burung, atau pohon di pinggir jalan."
+      },
+      "outwardAtHome": {
+        "en": "Water a plant, or set out a little water for birds.",
+        "ja": "植物に水をやるか、鳥のために少し水を置く。",
+        "id": "Siram sebuah tanaman, atau sediakan sedikit air untuk burung."
+      }
+    },
+    {
+      "id": "wm-what-matters",
+      "mood": "recentering",
+      "inward": {
+        "en": "If today had one quiet purpose, what would it be?",
+        "ja": "今日に静かな目的が一つあるとしたら、それは何だろう。",
+        "id": "Jika hari ini punya satu tujuan yang tenang, apakah itu?"
+      },
+      "outward": {
+        "en": "Let one action today come from that purpose, however small.",
+        "ja": "どんなに小さくても、今日の行いを一つ、その目的から生まれるようにする。",
+        "id": "Biarkan satu tindakan hari ini lahir dari tujuan itu, sekecil apa pun."
+      },
+      "outwardAtHome": {
+        "en": "Write the purpose on a small piece of paper and keep it where you will see it.",
+        "ja": "その目的を小さな紙に書いて、目につく場所に置く。",
+        "id": "Tulis tujuan itu di secarik kertas kecil dan simpan di tempat yang akan kamu lihat."
+      }
+    },
+    {
+      "id": "wm-busy-hands",
+      "mood": "recentering",
+      "inward": {
+        "en": "Have I been busy for others while losing my own centre?",
+        "ja": "人のために忙しくしながら、自分の芯を見失っていなかっただろうか。",
+        "id": "Apakah aku sibuk untuk orang lain sambil kehilangan pusat diriku sendiri?"
+      },
+      "outward": {
+        "en": "You might say a kind “not today” to one request, so your next “yes” can be whole.",
+        "ja": "一つの頼みごとに、やさしく「今日はやめておきます」と伝えてみる。次の「はい」を心からのものにするために。",
+        "id": "Mungkin kamu bisa menjawab satu permintaan dengan “tidak hari ini” yang ramah, supaya “ya” berikutnya bisa sepenuh hati."
+      },
+      "outwardAtHome": {
+        "en": "Sit for two minutes with nothing to do, and notice what comes.",
+        "ja": "何もしない二分間を過ごし、浮かんでくるものに気づく。",
+        "id": "Duduklah dua menit tanpa melakukan apa-apa, dan perhatikan apa yang muncul."
+      }
+    },
+    {
+      "id": "wm-anger-softly",
+      "mood": "recentering",
+      "inward": {
+        "en": "What irritated me today, and what was underneath it?",
+        "ja": "今日いらだったことは何で、その下には何があっただろう。",
+        "id": "Apa yang membuatku kesal hari ini, dan apa yang ada di baliknya?"
+      },
+      "outward": {
+        "en": "If you meet impatience today, yours or someone else’s, you might answer it a little more slowly than usual.",
+        "ja": "今日、自分のでも人のでも、いらだちに出会ったら、いつもより少しゆっくり応えてみる。",
+        "id": "Jika hari ini kamu bertemu ketidaksabaran, milikmu atau milik orang lain, mungkin kamu bisa menanggapinya sedikit lebih pelan dari biasanya."
+      },
+      "outwardAtHome": {
+        "en": "Write the irritation down in one line, then fold the paper away.",
+        "ja": "いらだちを一行で書き、その紙を折ってしまっておく。",
+        "id": "Tulis rasa kesal itu dalam satu baris, lalu lipat kertasnya dan simpan."
+      }
+    },
+    {
+      "id": "wm-enough-light",
+      "mood": "recentering",
+      "inward": {
+        "en": "What is one thing that is already enough?",
+        "ja": "すでに足りているものを一つ挙げるとしたら、何だろう。",
+        "id": "Apa satu hal yang sudah cukup?"
+      },
+      "outward": {
+        "en": "Notice one moment today when someone else had enough, and let it be, without adding advice.",
+        "ja": "今日、誰かがもう足りているときに気づき、助言を足さずにそのままにしておく。",
+        "id": "Perhatikan satu saat hari ini ketika seseorang sudah merasa cukup, dan biarkan saja, tanpa menambahkan nasihat."
+      },
+      "outwardAtHome": {
+        "en": "Name three things in this room that are already enough.",
+        "ja": "この部屋の中で、すでに足りているものを三つ挙げる。",
+        "id": "Sebutkan tiga hal di ruangan ini yang sudah cukup."
+      }
+    },
+    {
+      "id": "wm-evening-thread",
+      "mood": "recentering",
+      "inward": {
+        "en": "Where did my inner life and my day with others meet today?",
+        "ja": "今日、わたしの内側と人と過ごした一日は、どこで出会っただろう。",
+        "id": "Di mana kehidupan batinku dan hariku bersama orang lain bertemu hari ini?"
+      },
+      "outward": {
+        "en": "Before the day ends, you might tell one person one thing you appreciated about today.",
+        "ja": "一日が終わる前に、今日よかったことを一つ、誰かに伝えてみる。",
+        "id": "Sebelum hari berakhir, mungkin kamu bisa menceritakan kepada seseorang satu hal yang kamu syukuri hari ini."
+      },
+      "outwardAtHome": {
+        "en": "Write that one thing in your thread.",
+        "ja": "その一つを、あなたの糸に書く。",
+        "id": "Tuliskan satu hal itu di benangmu."
+      }
+    }
+  ]
+}

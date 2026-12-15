@@ -182,7 +182,7 @@ A private reflection or small outward step recorded by the visitor, capturing ho
 
 * **All three text fields are optional**, but at least one must be non-empty, so there is never pressure to write an essay. Each is trimmed and capped at 2000 characters.
 * **`waymarkId`** is `null` for an entry written freely.
-* **Dimension is derived, never stored.** `dimensionOf(entry)` returns `"inward"` when only `inwardNote` is filled, `"outward"` when only `outwardStep` is filled, and `"both"` when both are (a `reflection` alone counts as `"inward"`). Storing it as well would let the two disagree after an edit.
+* **Dimension is derived, never stored.** `dimensionOf(entry)` returns `"inward"` when only `inwardNote` is filled, `"outward"` when only `outwardStep` is filled, and `"both"` when both are (the inward strand is `inwardNote` or `reflection`, the outward strand is `outwardStep`: so a `reflection` alone counts as `"inward"`, and a reflection on an outward step as `"both"`). Storing it as well would let the two disagree after an edit.
 * **Entries often name other people** (a neighbor, a coworker, family). The interface never asks for names, and §6 covers the lock and export warning.
 
 ### 3.2 Guiding Compass (`compass` store in `tsumugi` IndexedDB)
@@ -212,7 +212,7 @@ Short personal intentions written by the visitor—reminders of the direction th
 | `tsumugi:locale` | `"en" \| "ja" \| "id"` | from browser language, else `"en"`; a language page overrides it (§2.5) |
 | `tsumugi:theme` | `"system" \| "washi" \| "sumi"` | `"system"` |
 | `tsumugi:focusMood` | `"all" \| "restorative" \| "neighborly" \| "service" \| "recentering"` | `"all"` |
-| `tsumugi:logLock` | `"off" \| "on"` | `"off"` (§6) |
+| `tsumugi:logLock` | absent, or `{ salt, hash, iterations }`: a salted PBKDF2-SHA-256 hash of the passcode, never the passcode | absent: no lock (§4.1, §6) |
 
 ### 3.4 Curated Waymarks (`public/data/waymarks.json`)
 
@@ -255,7 +255,7 @@ Short personal intentions written by the visitor—reminders of the direction th
   * **Gentle Mood Filter & Shuffle:** Visitors can filter waymarks by tone (*Restorative*, *Neighborly*, *Small Service*, *Re-centering*) or draw another card without pressure.
   * **No checkboxes on gestures.** A waymark has no "done" state. Visitors can write about it in the Thread Log if they want to; otherwise it is simply set down. Copy never implies that an untried gesture was a failure.
   * **Personal Thread Log (`/#/log`):** Visitors can record an inward note, an outward step, or both—either linked to a Waymark or written freely—and browse past entries in a calm, chronological stream.
-  * **Optional Log Lock:** Because entries often mention other people, the Log can be hidden behind a simple local lock, following Engawa's `JournalLock` (`useJournalLock.js`). It is a privacy screen against someone glancing at the device, not encryption, and the copy says so.
+  * **Optional Log Lock:** Because entries often mention other people, the Log can be hidden behind a simple local lock, following Engawa's `JournalLock` (`useJournalLock.js`). It is a privacy screen against someone who picks up the device, not encryption, and the copy says so. A passcode (at least 4 characters) is checked against a salted hash; whether the Log is unlocked lives only in memory, so a reload or ten minutes out of sight locks it again. A forgotten passcode cannot be recovered: the visitor can delete the thread and remove the lock, and the waymarks and settings stay.
   * **Local Ownership & Support:** Versioned JSON export/import, Markdown export, `navigator.storage.persist()` request, one-click "Clear all Tsumugi data" (§2.2), and an accessible `/#/support` link backed by synced `support.json`.
 
 #### Writing outward waymarks

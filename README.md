@@ -1,1 +1,59 @@
-# tsumugi
+# Tsumugi 紡ぎ
+
+*Inward reflection and outward care, spun into one thread.*
+
+<img src="public/icon.svg" alt="The Tsumugi icon: two strands twisting into one thread" width="72" height="72" />
+
+Tsumugi is a quiet, private web app. Each day it offers a card with two strands: a question to hold inside, and a small kindness to carry out, always with a smaller way that can be done from home, alone, in a few minutes. If you like, you keep a private thread of how the two met.
+
+No accounts, no tracking, no streaks or scores. Everything stays in your browser, and it works offline.
+
+**Live:** https://bowo-prasetyo.github.io/tsumugi/ · [日本語](https://bowo-prasetyo.github.io/tsumugi/ja/) · [Bahasa Indonesia](https://bowo-prasetyo.github.io/tsumugi/id/)
+
+## The sanctuary suite
+
+Tsumugi is the fourth of four sibling apps, sharing one look, one set of privacy rules and one web address:
+
+* [Engawa 縁側](https://github.com/bowo-prasetyo/engawa): the veranda, for resting at the end of the day.
+* [Tsugite 継手](https://github.com/bowo-prasetyo/tsugite): the joinery, for binding small fragments into creative work.
+* [Ishizue 礎](https://github.com/bowo-prasetyo/ishizue): the foundation stone, for steadying yourself in loud moments.
+* **Tsumugi 紡ぎ**: the spun thread, for weaving reflection and care into daily life.
+
+## Inspiration
+
+*Tsumugi* is the Japanese craft of drawing loose fibres together and spinning them into a durable thread, prized for everyday cloth. The idea of joining inner and outer life comes from the way tradition remembers the Wali Songo of Java: weaving spiritual depth into ordinary community life through neighbourliness, generosity, art and shared care, rather than keeping devotion apart from the people nearby. These are described as tradition, not historical record, and the app itself is non-religious.
+
+**Tsumugi is not a medical or clinical tool.** It offers gentle prompts, never diagnosis or therapy. Its *Need a person?* page lists verified helplines, kept in step with Engawa's.
+
+## Development
+
+```bash
+npm ci
+```
+
+```bash
+npm run dev
+```
+
+```bash
+npm run check
+```
+
+`npm run check` validates the data files, runs the tests and builds. Other scripts:
+
+| Script | What it does |
+|---|---|
+| `npm run validate:upstream` | Also checks `public/data/support.json` against Engawa's |
+| `npm run sync:support` | Copies `support.json` from Engawa, the source of truth |
+| `npm run fonts` | Rebuilds the Shippori Mincho subset (needs `pip install fonttools brotli`) |
+| `npm run icons` | Renders the PNG icons and social preview (needs Playwright) |
+
+## Documents
+
+* [docs/DESIGN.md](docs/DESIGN.md): the design.
+* [docs/PHASE1.md](docs/PHASE1.md): how Phase 1 is built and checked.
+* [docs/BRAND.md](docs/BRAND.md): the mark, colours and type.
+
+## License
+
+[Mozilla Public License 2.0](LICENSE). Shippori Mincho is under the SIL Open Font License 1.1 (`src/assets/fonts/OFL.txt`).

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640">
+  <title>Tsumugi 紡ぎ · Reflection and care, one thread</title>
+  <!-- 1280 x 640; everything sits inside the central 1200 x 628 so 1.91:1 crops lose only
+       ground. Rendered to docs/brand/social-preview.png by `npm run icons`, with the bundled
+       Shippori Mincho. The lines are the subtitles of meta.title in src/i18n.
+       Set on Koki-murasaki, the deep purple of the icon tile. -->
+  <rect width="1280" height="640" fill="#2b2133"/>
+  <g transform="translate(118 132) scale(4.4)" fill="none" stroke-width="4.5" stroke-linecap="round">
+    <path d="M14 4C14 17 42 17 42 27" stroke="#ece6d6"/>
+    <path d="M42 4C42 17 14 17 14 27C14 36 26 36 26 44" stroke="#c3b0db"/>
+    <path d="M42 27C42 36 26 36 26 44C26 54 36 58 56 58" stroke="#ece6d6"/>
+  </g>
+  <g font-family="Shippori Mincho, serif">
+    <text x="470" y="206" font-size="88" font-weight="600" letter-spacing="7" fill="#ece6d6">紡ぎ</text>
+    <text x="664" y="206" font-size="52" letter-spacing="3" fill="#cfc4d8">Tsumugi</text>
+    <text x="472" y="290" font-size="36" fill="#ece6d6">Reflection and care, one thread</text>
+    <text x="472" y="356" font-size="26" fill="#cfc4d8">内省と思いやりを一本の糸に</text>
+    <text x="472" y="402" font-size="24" fill="#cfc4d8">Renungan dan kepedulian, satu benang</text>
+  </g>
+  <path d="M96 510H1184" fill="none" stroke="#c3b0db" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+  <text x="640" y="572" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="19" fill="#cfc4d8" letter-spacing="0.5">Paired waymarks  ·  Works offline  ·  No accounts, no tracking  ·  A sibling of Engawa 縁側, Tsugite 継手 and Ishizue 礎</text>
+</svg>

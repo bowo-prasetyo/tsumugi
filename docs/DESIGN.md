@@ -20,6 +20,7 @@
 * The Compass is distinguished from Ishizue's Personal Stones (§3.2).
 * The Phase 2 rhythm view is words and a woven-line picture only, never counts (§4.2).
 * The sibling-repository work is listed in full: isolation tests, `siblings.js`, About pages, Tsugite's bridge (§2.4).
+* Each language has its own page (`./`, `./ja/`, `./id/`) for search engines, built as in Engawa and Tsugite (§2.5).
 * The repository structure adds the files every sibling has: `NotFoundView.vue`, `updates.js`, `siblings.js`, brand docs, font subsetting, and the `i18n`, `fonts` and `siblings` tests (§5).
 * "Healing without medicine" is reworded so the inspiration cannot be read as anti-medical (§1.2).
 
@@ -121,15 +122,39 @@ Adding a fourth app touches the other three. These are small, separate PRs, each
 
 | Repository | Change |
 |---|---|
-| *Engawa* | `tests/isolation.test.js` seeds `tsumugi` data; `src/services/siblings.js` (or its equivalent) and the About page list Tsumugi. |
-| *Ishizue* | `tests/isolation.test.js` seeds `tsumugi` data; `src/services/siblings.js` adds `tsumugi` to `LANGUAGE_PAGES` (with `[]`, §2.5); About page lists Tsumugi. |
-| *Tsugite* | `tests/isolation.test.js` seeds `tsumugi` data; `siblings.js` and About page list Tsumugi; Phase 3 adds the Tsumugi bridge (§4.3). |
+| *Engawa* | `tests/isolation.test.js` seeds `tsumugi` data; `src/services/siblings.js` (or its equivalent) and the About page list Tsumugi, linking to its language pages (§2.5). |
+| *Ishizue* | `tests/isolation.test.js` seeds `tsumugi` data; `src/services/siblings.js` adds `tsumugi` to `LANGUAGE_PAGES` as `['ja', 'id']` (§2.5); About page lists Tsumugi. |
+| *Tsugite* | `tests/isolation.test.js` seeds `tsumugi` data; `siblings.js` and About page list Tsumugi, linking to its language pages (§2.5); Phase 3 adds the Tsumugi bridge (§4.3). |
 
 Sibling links are plain links the visitor follows, never requests the app makes, so they stay outside the CSP's `connect-src`. Tsumugi's own `src/services/siblings.js` uses absolute addresses (`https://bowo-prasetyo.github.io/<app>/`), so links lead to the real siblings from a fork or local copy.
 
 ### 2.5 Language Pages
 
-*Engawa* and *Tsugite* build a page per language (`/ja/`, `/id/`, English at the root); *Ishizue* has one page and switches language inside the app. *Tsumugi* follows *Ishizue*: **one page, language switched in-app** from `tsumugi:locale`. This keeps the build simple for Phase 1; per-language pages can be added later with `scripts/locale-pages.js` if search visibility in `ja`/`id` matters, and each sibling's `LANGUAGE_PAGES` entry updated then.
+Tsumugi is one app with client-side language switching, so a crawler would see only English at one address, and the `ja` and `id` versions would never appear in search results. Indonesian matters especially: the Wali Songo inspiration makes Indonesian visitors a core audience. Like *Engawa* and *Tsugite*, Tsumugi therefore gives **every language its own address**, all built from the one `index.html`:
+
+| Address | Language | `<html>` |
+|---|---|---|
+| `/tsumugi/` | English (also `x-default`) | `lang="en"` |
+| `/tsumugi/ja/` | 日本語 | `lang="ja" data-locale="ja"` |
+| `/tsumugi/id/` | Bahasa Indonesia | `lang="id" data-locale="id"` |
+
+**Build (`scripts/locale-pages.js`).** A Vite plugin, adapted from Engawa's, writes each page with:
+* its own `<title>`, meta description and `<noscript>` text from the language's dictionary (`meta.*` keys in `src/i18n/`);
+* a canonical link, `hreflang` links to the other languages and `x-default` to English;
+* Open Graph tags (`og:locale` `en_US` / `ja_JP` / `id_ID`, title, description, `social-preview.png`);
+* a `sitemap.xml` listing the three pages with their alternates.
+
+Absolute URLs come from `package.json` `"homepage"`, or `TSUMUGI_SITE_URL` for a fork. Without either, the canonical, `hreflang` and Open Graph tags and the sitemap are left out, and everything else still works.
+
+**Which language is shown (`src/i18n/index.js`, `src/i18n/pages.js`):**
+1. **A language's own page always shows that language** (`<html data-locale>`), whatever was saved before. A shared or searched `/tsumugi/id/` link is always Indonesian.
+2. **The root page** shows the saved `tsumugi:locale`, else the browser's preferred language, else English.
+3. **Switching language in the app** saves `tsumugi:locale` and moves the address to that language's page with `history.replaceState`, without a reload, keeping the hash route (`/tsumugi/#/log` → `/tsumugi/id/#/log`).
+4. **Data files are found from any page:** `dataUrl(name)` resolves `data/<name>` against the app root, one folder up on a language page, so `waymarks.json` and `support.json` are never fetched from `/tsumugi/ja/data/`.
+
+**Offline.** The service worker is registered at the app root with scope `/tsumugi/`, which already covers `/tsumugi/ja/` and `/tsumugi/id/`. All three pages are precached, so each works offline after the first visit. One worker serves all three, never one per language.
+
+**Siblings.** Each sibling's `siblings.js` lists Tsumugi with language pages `['ja', 'id']`, so its links take a visitor to Tsumugi in their language (§2.4). Tsumugi's own `siblings.js` does the same for Engawa and Tsugite (which have language pages) and links Ishizue at its single page.
 
 ---
 
@@ -184,7 +209,7 @@ Short personal intentions written by the visitor—reminders of the direction th
 
 | Key | Values | Default |
 |---|---|---|
-| `tsumugi:locale` | `"en" \| "ja" \| "id"` | from browser language, else `"en"` |
+| `tsumugi:locale` | `"en" \| "ja" \| "id"` | from browser language, else `"en"`; a language page overrides it (§2.5) |
 | `tsumugi:theme` | `"system" \| "washi" \| "sumi"` | `"system"` |
 | `tsumugi:focusMood` | `"all" \| "restorative" \| "neighborly" \| "service" \| "recentering"` | `"all"` |
 | `tsumugi:logLock` | `"off" \| "on"` | `"off"` (§6) |
@@ -332,7 +357,8 @@ tsumugi/
 │   ├── main.js, App.vue, router.js
 │   ├── styles/sanctuary.css      # shared palette & typography across all four apps
 │   ├── assets/fonts/             # subsetted Shippori Mincho + OFL.txt
-│   ├── i18n/                     # UI strings (en, ja, id), formatters
+│   ├── i18n/                     # UI strings (en, ja, id) incl. meta.* page text, formatters,
+│   │                             #   pages.js (pagePath, pageLocale, localeHref, dataUrl; §2.5)
 │   ├── components/
 │   │   ├── AppHeader.vue
 │   │   ├── BrandMark.vue
@@ -365,13 +391,15 @@ tsumugi/
 │   ├── csp.test.js               # built index.html has connect-src 'self'; worker URL check
 │   ├── i18n.test.js              # every key present in en, ja, id
 │   ├── fonts.test.js             # font subset covers all ja strings
-│   ├── siblings.test.js          # sibling URLs
+│   ├── siblings.test.js          # sibling URLs, language pages
+│   ├── pages.test.js             # built ./, ./ja/, ./id/: lang, title, canonical, hreflang, sitemap
 │   ├── updates.test.js
 │   ├── fixtures/
 │   │   └── tsumugi-for-tsugite.json   # Phase 3: shared with Tsugite
 │   └── tsugite-contract.test.js  # Phase 3: exported fragment shape
 ├── scripts/
 │   ├── sync-support.js           # copy support.json from Engawa (§2.3)
+│   ├── locale-pages.js           # Vite plugin: per-language pages & sitemap.xml (§2.5)
 │   ├── subset-fonts.py           # subset Shippori Mincho to the characters in use
 │   ├── build-icons.js
 │   └── validate-data.js          # JSON schema, support.json parity, font-subset coverage
@@ -396,8 +424,8 @@ tsumugi/
 
 ## 7. Implementation Roadmap & Exit Criteria
 
-1. **Phase 1: Paired Waymarks & Thread Log.** The Spindle's paired inward/outward waymark card with at-home forms (`waymarks.json`), Personal Thread Log (`threads` store in `tsumugi` IndexedDB) with optional lock, versioned JSON and Markdown export/import, synced `support.json`, `en`/`ja`/`id` localization, sibling links, and offline PWA support.
-   * *Exit criteria:* zero external network requests; works offline after first visit; export/import round trip and schema migration verified by unit tests; `dimensionOf()` covered by tests; every waymark has `outwardAtHome` in every locale (`data.test.js`); `isolation.test.js` proves clearing *Tsumugi* leaves *Engawa*, *Tsugite*, and *Ishizue* data untouched; isolation tests and sibling links in the three sibling repos updated (§2.4); `support.json` parity check passes in CI.
+1. **Phase 1: Paired Waymarks & Thread Log.** The Spindle's paired inward/outward waymark card with at-home forms (`waymarks.json`), Personal Thread Log (`threads` store in `tsumugi` IndexedDB) with optional lock, versioned JSON and Markdown export/import, synced `support.json`, `en`/`ja`/`id` localization, sibling links, offline PWA support, and per-language pages (`./`, `./ja/`, `./id/`).
+   * *Exit criteria:* zero external network requests; works offline after first visit on every language page; `pages.test.js` verifies each built page's `lang`, localized title and description, canonical and `hreflang` links, and the sitemap; a language page always shows its language; export/import round trip and schema migration verified by unit tests; `dimensionOf()` covered by tests; every waymark has `outwardAtHome` in every locale (`data.test.js`); `isolation.test.js` proves clearing *Tsumugi* leaves *Engawa*, *Tsugite*, and *Ishizue* data untouched; isolation tests and sibling links in the three sibling repos updated (§2.4); `support.json` parity check passes in CI.
 2. **Phase 2: Guiding Compass & Gentle Rhythm View.** Personal Compass intentions (`compass` store), the words-only rhythm view, and user-created custom Waymarks.
    * *Exit criteria:* pinning a Compass intention updates atomically (one transaction, at most one pinned); the rhythm view shows no counts, percentages, streaks, or dates; the About page explains how the Compass differs from Ishizue's stones.
 3. **Phase 3: Community Avenues & Suite Interoperability.** Curated timeless community/nature avenues (`avenues.json`) with at-home forms, and the *Tsugite* fragment export (`TSUGITE_CONTRACT.md`).

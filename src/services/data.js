@@ -10,9 +10,12 @@ export async function loadData(name, fetcher = globalThis.fetch) {
   return response.json()
 }
 
-/** A localized text field, falling back to English. Returns { text, lang }. */
-export function localized(field, locale) {
-  if (typeof field === 'string') return { text: field, lang: 'en' }
+/**
+ * A localized text field, falling back to English. Returns { text, lang }.
+ * A plain string (a visitor's own card, design §3.6) is in `lang`.
+ */
+export function localized(field, locale, lang = 'en') {
+  if (typeof field === 'string') return { text: field, lang }
   if (field?.[locale]) return { text: field[locale], lang: locale }
   return { text: field?.en ?? '', lang: 'en' }
 }

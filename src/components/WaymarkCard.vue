@@ -2,9 +2,11 @@
 // The paired waymark card (design §4.1): the inward strand and the outward
 // strand side by side, with the outward gesture's smaller, at-home form one
 // tap away. No "done" state, no checkbox: nothing here is ticked off.
+// A visitor's own card (design §3.6) is marked as theirs, and shows the
+// smaller way only when they wrote one.
 import { computed, ref, watch } from 'vue'
 import { useI18n } from '../i18n/index.js'
-import { localized } from '../services/data.js'
+import { strand } from '../services/waymarks.js'
 
 const props = defineProps({
   waymark: { type: Object, required: true },
@@ -15,14 +17,15 @@ const showSmaller = ref(false)
 // A new card starts with the smaller way closed.
 watch(() => props.waymark.id, () => (showSmaller.value = false))
 
-const inward = computed(() => localized(props.waymark.inward, locale.value))
-const outward = computed(() => localized(props.waymark.outward, locale.value))
-const atHome = computed(() => localized(props.waymark.outwardAtHome, locale.value))
+const inward = computed(() => strand(props.waymark, 'inward', locale.value))
+const outward = computed(() => strand(props.waymark, 'outward', locale.value))
+const atHome = computed(() => (props.waymark.outwardAtHome ? strand(props.waymark, 'outwardAtHome', locale.value) : null))
 const smallerId = computed(() => `smaller-${props.waymark.id}`)
 </script>
 
 <template>
-  <article class="card" :aria-label="t('spindle.title')">
+  <article class="card" :class="{ own: waymark.own }" :aria-label="waymark.own ? t('spindle.ownCard') : t('spindle.title')">
+    <p v-if="waymark.own" class="own-mark small muted">{{ t('spindle.ownCard') }}</p>
     <section class="strand inward" aria-labelledby="strand-in">
       <h2 id="strand-in" class="label">{{ t('spindle.inward') }}</h2>
       <p class="words" :lang="inward.lang">{{ inward.text }}</p>
@@ -31,6 +34,7 @@ const smallerId = computed(() => `smaller-${props.waymark.id}`)
       <h2 id="strand-out" class="label">{{ t('spindle.outward') }}</h2>
       <p class="words" :lang="outward.lang">{{ outward.text }}</p>
       <button
+        v-if="atHome"
         type="button"
         class="quiet smaller-toggle"
         :aria-expanded="showSmaller ? 'true' : 'false'"
@@ -39,7 +43,7 @@ const smallerId = computed(() => `smaller-${props.waymark.id}`)
       >
         {{ showSmaller ? t('spindle.smallerHide') : t('spindle.smaller') }}
       </button>
-      <div v-show="showSmaller" :id="smallerId" class="smaller">
+      <div v-if="atHome" v-show="showSmaller" :id="smallerId" class="smaller">
         <p class="small muted">{{ t('spindle.smallerIntro') }}</p>
         <p :lang="atHome.lang">{{ atHome.text }}</p>
       </div>
@@ -54,7 +58,9 @@ const smallerId = computed(() => `smaller-${props.waymark.id}`)
 }
 @media (min-width: 40rem) {
   .card { grid-template-columns: 1fr 1fr; }
+  .own-mark { grid-column: 1 / -1; }
 }
+.own-mark { margin: 0 0 -0.5rem; letter-spacing: 0.04em; }
 .strand {
   background: var(--surface);
   border: 1px solid var(--line);

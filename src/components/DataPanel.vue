@@ -4,10 +4,9 @@
 import { onMounted, ref } from 'vue'
 import { useI18n } from '../i18n/index.js'
 import { useLogLock } from '../composables/useLogLock.js'
-import { importCompass, importThreads, listCompass, listThreads } from '../services/storage.js'
+import { importCards, importCompass, importThreads, listCards, listCompass, listThreads } from '../services/storage.js'
 import { BackupError, backupFileName, downloadFile, markdownFileName, parseBackup, toBackupJson, toMarkdown } from '../services/exporter.js'
-import { findWaymark, loadWaymarks } from '../services/waymarks.js'
-import { localized } from '../services/data.js'
+import { findWaymark, loadDeck, strand } from '../services/waymarks.js'
 import { clearAllTsumugiData } from '../services/clear.js'
 
 const emit = defineEmits(['changed', 'message'])
@@ -24,13 +23,13 @@ onMounted(async () => {
 })
 
 async function exportJson() {
-  const content = toBackupJson({ threads: await listThreads(), compass: await listCompass() })
+  const content = toBackupJson({ threads: await listThreads(), compass: await listCompass(), waymarks: await listCards() })
   downloadFile(backupFileName(), content, 'application/json')
   emit('message', t('data.exported'))
 }
 
 async function exportMarkdown() {
-  const waymarks = await loadWaymarks().catch(() => [])
+  const { deck: waymarks } = await loadDeck()
   const labels = {
     title: t('data.markdown.title'),
     exported: t('data.markdown.exported'),
@@ -42,7 +41,7 @@ async function exportMarkdown() {
   }
   const waymarkText = (id) => {
     const w = findWaymark(waymarks, id)
-    return w ? localized(w.inward, locale.value).text : null
+    return w ? strand(w, 'inward', locale.value).text : null
   }
   const content = toMarkdown(await listThreads(), { labels, locale: locale.value, waymarkText })
   downloadFile(markdownFileName(), content, 'text/markdown')
@@ -58,11 +57,9 @@ async function importFile(event) {
     const backup = parseBackup(await file.text())
     const threads = await importThreads(backup.threads)
     const compass = await importCompass(backup.compass)
-    importResult.value = t('data.imported', {
-      added: threads.added + compass.added,
-      skipped: threads.skipped + compass.skipped,
-      invalid: threads.invalid + compass.invalid,
-    })
+    const cards = await importCards(backup.waymarks)
+    const sum = (key) => threads[key] + compass[key] + cards[key]
+    importResult.value = t('data.imported', { added: sum('added'), skipped: sum('skipped'), invalid: sum('invalid') })
     emit('changed')
   } catch (e) {
     importError.value = e instanceof BackupError ? t(`data.importErrors.${e.reason}`) : String(e?.message ?? e)

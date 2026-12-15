@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+  <title>Tsumugi mark, for dark grounds</title>
+  <g fill="none" stroke-width="4.5" stroke-linecap="round">
+    <path d="M14 4C14 17 42 17 42 27" stroke="#ece6d6"/>
+    <path d="M42 4C42 17 14 17 14 27C14 36 26 36 26 44" stroke="#c3b0db"/>
+    <path d="M42 27C42 36 26 36 26 44C26 54 36 58 56 58" stroke="#ece6d6"/>
+  </g>
+</svg>

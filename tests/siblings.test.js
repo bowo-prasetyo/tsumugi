@@ -27,7 +27,7 @@ describe('sibling links', () => {
     expect(siblingUrl('engawa', 'ja')).toBe('https://bowo-prasetyo.github.io/engawa/ja/')
     expect(siblingUrl('tsugite', 'id')).toBe('https://bowo-prasetyo.github.io/tsugite/id/')
     expect(siblingUrl('tsugite', 'fr')).toBe('https://bowo-prasetyo.github.io/tsugite/')
-    expect(siblingUrl('ishizue', 'ja')).toBe('https://bowo-prasetyo.github.io/ishizue/')
+    expect(siblingUrl('ishizue', 'ja')).toBe('https://bowo-prasetyo.github.io/ishizue/ja/')
     expect(siblingUrl('tsumugi', 'id')).toBe('https://bowo-prasetyo.github.io/tsumugi/id/')
   })
 
@@ -42,7 +42,7 @@ describe('sibling links', () => {
     expect(links.map((a) => a.attributes('href'))).toEqual([
       `https://bowo-prasetyo.github.io/engawa/${page}`,
       `https://bowo-prasetyo.github.io/tsugite/${page}`,
-      'https://bowo-prasetyo.github.io/ishizue/',
+      `https://bowo-prasetyo.github.io/ishizue/${page}`,
     ])
     // Plain navigation: nothing opens a new window or reaches into the page.
     for (const a of links) expect(a.attributes('target')).toBeUndefined()

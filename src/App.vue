@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 import { useI18n } from './i18n/index.js'
 import AppHeader from './components/AppHeader.vue'
+import SiteFooter from './components/SiteFooter.vue'
 import { updateReady } from './services/updates.js'
 
 const { t, locale } = useI18n()
@@ -69,6 +70,7 @@ watch(
       </Transition>
     </RouterView>
   </main>
+  <SiteFooter />
 </template>
 
 <style scoped>

@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
-  <title>Tsumugi mark, for light grounds</title>
-  <g fill="none" stroke-width="4.5" stroke-linecap="round">
-    <path d="M14 4C14 17 42 17 42 27" stroke="#1a1b1e"/>
-    <path d="M42 4C42 17 14 17 14 27C14 36 26 36 26 44" stroke="#634b7f"/>
-    <path d="M42 27C42 36 26 36 26 44C26 54 36 58 56 58" stroke="#1a1b1e"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img"><title>Tsumugi mark, for light grounds</title><rect x="8" y="6" width="38" height="6" rx="2" fill="#1a1b1e"/><rect x="8" y="52" width="38" height="6" rx="2" fill="#1a1b1e"/><path d="M13 50L41 40L41 47L32.6 50Z" fill="#634b7f"/><path d="M13 41L41 31L41 38L13 48Z" fill="#1a1b1e"/><path d="M13 32L41 22L41 29L13 39Z" fill="#634b7f"/><path d="M13 23L38.2 14L41 14L41 20L13 30Z" fill="#1a1b1e"/><path d="M13 14L32.6 14L13 21Z" fill="#634b7f"/><path d="M41 43.5H58" stroke="#634b7f" stroke-width="3" stroke-linecap="round"/></svg>

@@ -2,7 +2,7 @@
 
 *Inward reflection and outward care, spun into one thread.*
 
-<img src="public/icon.svg" alt="The Tsumugi icon: two strands twisting into one thread" width="72" height="72" />
+<img src="public/icon.svg" alt="The Tsumugi icon: a thread reel wound with two strands, its loose end running outward" width="72" height="72" />
 
 Tsumugi is a quiet, private web app. Each day it offers a card with two strands: a question to hold inside, and a small kindness to carry out, always with a smaller way that can be done from home, alone, in a few minutes. If you like, you keep a private thread of how the two met.
 
@@ -50,7 +50,9 @@ npm run check
 | `npm run validate:upstream` | Also checks `public/data/support.json` against Engawa's, and the example file in `tests/fixtures/` against Tsugite's |
 | `npm run sync:support` | Copies `support.json` from Engawa, the source of truth |
 | `npm run fonts` | Rebuilds the Shippori Mincho subset (needs `pip install fonttools brotli`) |
-| `npm run icons` | Renders the PNG icons and social preview (needs Playwright) |
+| `npm run brand` | Writes the SVG icons, marks, palette and social preview from `src/brand/mark.js` |
+| `npm run icons` | Renders the PNG icons, `favicon.ico` and social preview (needs Playwright) |
+| `npm run lockup` | Draws the lockups with the type as outlines (needs `pip install fonttools brotli`) |
 
 ## Documents
 

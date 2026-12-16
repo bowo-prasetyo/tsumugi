@@ -17,7 +17,7 @@ This page records how Phase 1 of [DESIGN.md](DESIGN.md) (§4.1, §7) is built: t
 
 **Today's card.** `pickWaymark()` (`src/services/waymarks.js`) hashes the visitor's local date and the chosen tone, so the same card shows all day and a different one tomorrow. **Another card** steps through the rest of the tone's deck in order, so every card can be reached. Nothing about drawing cards is stored.
 
-**Two strands side by side** (stacked on narrow screens): the inward question under a stone-grey rule, the outward gesture under a murasaki rule, matching the two strands of the mark. **A smaller way** opens the at-home form under the gesture (`aria-expanded`, closed again for each new card).
+**Two strands side by side** (stacked on narrow screens): the inward question under a stone-grey rule, the outward gesture under a murasaki rule, matching the two strands wound on the mark's reel. **A smaller way** opens the at-home form under the gesture (`aria-expanded`, closed again for each new card).
 
 **No "done".** There is no checkbox, counter or history of cards. The only action is **Write about this**, which opens the Log with the card linked (`/#/log?waymark=wm-…`).
 

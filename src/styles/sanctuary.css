@@ -1,5 +1,5 @@
-/* Tsumugi theme: washi by day, sumi by night, with a purple outward strand
-   (design §6, docs/BRAND.md). Shared palette and type with Engawa, Tsugite
+/* Tsumugi theme: washi by day, sumi by night, with a purple outward strand:
+   murasaki by day, fuji by night (design §6, docs/BRAND.md §3). Shared palette and type with Engawa, Tsugite
    and Ishizue, so the four apps feel like rooms of one house. */
 
 /* Self-hosted subset of Shippori Mincho (SIL OFL 1.1, see assets/fonts/OFL.txt).
@@ -31,10 +31,10 @@
      oldest colours spun into tsumugi silk. Engawa has lantern amber, Tsugite
      indigo and gold, Ishizue moss; this room's colour is the outward strand. */
   --murasaki: #634b7f; /* 紫 purple: day accent (6.7:1 on washi) */
-  --murasaki-night: #c3b0db; /* purple in lamplight: night accent (8.6:1 on sumi), the outward strand in the icon */
+  --fuji: #c3b0db; /* 藤 wisteria: night accent (8.6:1 on sumi), the outward strand on dark grounds */
   --murasaki-rgb: 99 75 127;
-  --murasaki-night-rgb: 195 176 219;
-  --koki-murasaki: #2b2133; /* 濃紫 deep purple: the icon tile and the installed app's title bar */
+  --fuji-rgb: 195 176 219;
+  --koki-murasaki: #362545; /* 濃紫 deep purple: the icon tile, the installed app's title bar, the social card */
 
   /* Day (default) */
   --bg: var(--washi);
@@ -72,11 +72,11 @@
     --text: var(--kinari);
     --text-muted: #b5ad9c;
     --line: #3b3e44;
-    --accent: var(--murasaki-night);
-    --accent-soft: rgb(var(--murasaki-night-rgb) / 0.14);
+    --accent: var(--fuji);
+    --accent-soft: rgb(var(--fuji-rgb) / 0.14);
     --strand-in: var(--kinari);
-    --selection: rgb(var(--murasaki-night-rgb) / 0.28);
-    --focus: var(--murasaki-night);
+    --selection: rgb(var(--fuji-rgb) / 0.28);
+    --focus: var(--fuji);
     --danger: #e59a8a;
     color-scheme: dark;
   }
@@ -89,11 +89,11 @@
   --text: var(--kinari);
   --text-muted: #b5ad9c;
   --line: #3b3e44;
-  --accent: var(--murasaki-night);
-  --accent-soft: rgb(var(--murasaki-night-rgb) / 0.14);
+  --accent: var(--fuji);
+  --accent-soft: rgb(var(--fuji-rgb) / 0.14);
   --strand-in: var(--kinari);
-  --selection: rgb(var(--murasaki-night-rgb) / 0.28);
-  --focus: var(--murasaki-night);
+  --selection: rgb(var(--fuji-rgb) / 0.28);
+  --focus: var(--fuji);
   --danger: #e59a8a;
   color-scheme: dark;
 }

@@ -379,7 +379,7 @@ tsumugi/
 ├── docs/
 │   ├── DESIGN.md                 # this document
 │   ├── BRAND.md                  # mark, palette, lockup; consistent with the siblings
-│   ├── brand/                    # mark.svg, mark-reversed.svg, palette.svg, social-preview.svg
+│   ├── brand/                    # mark, lockup (each also reversed), palette.svg, social-preview.svg
 │   └── TSUGITE_CONTRACT.md       # Phase 3: fragment export shape, mirrored in Tsugite's TSUMUGI_BRIDGE.md
 ├── public/
 │   ├── icon.svg, icon-*.png, apple-touch-icon.png, favicon.ico
@@ -393,6 +393,7 @@ tsumugi/
 │   ├── assets/fonts/             # subsetted Shippori Mincho + OFL.txt
 │   ├── i18n/                     # UI strings (en, ja, id) incl. meta.* page text, formatters,
 │   │                             #   pages.js (pagePath, pageLocale, localeHref, dataUrl; §2.5)
+│   ├── brand/mark.js             # the mark and palette as numbers (docs/BRAND.md)
 │   ├── components/
 │   │   ├── AppHeader.vue
 │   │   ├── BrandMark.vue
@@ -445,7 +446,9 @@ tsumugi/
 │   ├── sync-support.js           # copy support.json from Engawa (§2.3)
 │   ├── locale-pages.js           # Vite plugin: per-language pages & sitemap.xml (§2.5)
 │   ├── subset-fonts.py           # subset Shippori Mincho to the characters in use
+│   ├── build-brand.js            # SVG icons, marks, palette, social card from src/brand/mark.js
 │   ├── build-icons.js
+│   ├── build-lockup.py
 │   └── validate-data.js          # JSON schema, support.json parity, font-subset coverage
 └── .github/workflows/
     ├── validate.yml

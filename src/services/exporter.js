@@ -1,5 +1,6 @@
 // Versioned JSON backup and import, and a Markdown copy of the thread
-// (design §3.5). The Tsugite fragment file arrives in Phase 3 (§4.3).
+// (design §3.5). A backup holds the thread, the Compass and the visitor's
+// own cards. The Tsugite fragment file arrives in Phase 3 (§4.3).
 import { SCHEMA_VERSION } from './storage.js'
 import { dimensionOf } from './threads.js'
 
@@ -13,13 +14,16 @@ export class BackupError extends Error {
   }
 }
 
-export function toBackupJson({ threads = [], compass = [] }, now = Date.now()) {
-  return JSON.stringify({ app: APP, schemaVersion: SCHEMA_VERSION, exportedAt: now, threads, compass }, null, 2)
+export function toBackupJson({ threads = [], compass = [], waymarks = [] }, now = Date.now()) {
+  return JSON.stringify({ app: APP, schemaVersion: SCHEMA_VERSION, exportedAt: now, threads, compass, waymarks }, null, 2)
 }
 
-// Each step turns a backup of version N into version N + 1. There is only one
-// version so far; the next schema change adds `1: (backup) => ...` here.
-const MIGRATIONS = {}
+// Each step turns a backup of version N into version N + 1.
+const MIGRATIONS = {
+  // Version 2 (Phase 2) adds the visitor's own cards (design §3.6). A
+  // version 1 backup had none, and its records need no other change.
+  1: (backup) => ({ ...backup, waymarks: [] }),
+}
 
 export function migrateBackup(data, target = SCHEMA_VERSION, migrations = MIGRATIONS) {
   let backup = data
@@ -32,9 +36,10 @@ export function migrateBackup(data, target = SCHEMA_VERSION, migrations = MIGRAT
 }
 
 /**
- * Parse a backup file and return its threads and compass intentions at the
- * current schema version. A backup from a newer Tsumugi is refused rather
- * than half-imported.
+ * Parse a backup file and return its threads, compass intentions and own
+ * cards at the current schema version. A backup from a newer Tsumugi is
+ * refused rather than half-imported: a Phase 1 Tsumugi refuses a version 2
+ * backup instead of silently leaving out the visitor's own cards.
  */
 export function parseBackup(text) {
   let data
@@ -48,10 +53,11 @@ export function parseBackup(text) {
   if (data.kind === 'tsugite-fragments') throw new BackupError('fragments')
   if (!Array.isArray(data.threads)) throw new BackupError('notTsumugi')
   if (data.compass != null && !Array.isArray(data.compass)) throw new BackupError('notTsumugi')
+  if (data.waymarks != null && !Array.isArray(data.waymarks)) throw new BackupError('notTsumugi')
   if (!Number.isInteger(data.schemaVersion) || data.schemaVersion < 1) throw new BackupError('unknownVersion')
   if (data.schemaVersion > SCHEMA_VERSION) throw new BackupError('newer')
   const current = migrateBackup(data)
-  return { threads: current.threads, compass: current.compass ?? [] }
+  return { threads: current.threads, compass: current.compass ?? [], waymarks: current.waymarks ?? [] }
 }
 
 // --- Markdown (design §3.5) --------------------------------------------------

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { filterByMood, findWaymark, localDay, pickWaymark } from '../src/services/waymarks.js'
+import { filterByMood, findWaymark, localDay, pickWaymark, strand } from '../src/services/waymarks.js'
+import { toDeckCard } from '../src/services/cards.js'
 
 const { waymarks } = JSON.parse(readFileSync('public/data/waymarks.json', 'utf8'))
 
@@ -26,5 +27,26 @@ describe('choosing a waymark (design §4.1)', () => {
 
   it('uses the visitor’s local date', () => {
     expect(localDay(new Date(2026, 0, 5, 23, 30))).toBe('2026-01-05')
+  })
+})
+
+describe('the visitor’s own cards in the deck (design §3.6)', () => {
+  const own = toDeckCard({ id: 'my-1', mood: null, inward: '今週は何を求めていた？', outward: '日曜に電話する。', outwardAtHome: '', locale: 'ja' })
+
+  it('takes the deck’s shape, marked as the visitor’s, in the language it was written in', () => {
+    expect(own).toEqual({ id: 'my-1', mood: null, own: true, lang: 'ja', inward: '今週は何を求めていた？', outward: '日曜に電話する。', outwardAtHome: null })
+    expect(strand(own, 'inward', 'en')).toEqual({ text: '今週は何を求めていた？', lang: 'ja' })
+    expect(strand(waymarks[0], 'inward', 'id')).toEqual({ text: waymarks[0].inward.id, lang: 'id' })
+  })
+
+  it('joins “Any”, its own tone, and “Your own”', () => {
+    const toned = { ...own, id: 'my-2', mood: 'service' }
+    const deck = [...waymarks, own, toned]
+    expect(filterByMood(deck, 'all')).toHaveLength(waymarks.length + 2)
+    expect(filterByMood(deck, 'own').map((w) => w.id)).toEqual(['my-1', 'my-2'])
+    expect(filterByMood(deck, 'service')).toContain(toned)
+    expect(filterByMood(deck, 'service')).not.toContain(own)
+    expect(pickWaymark(deck, { mood: 'own', day: '2026-12-15' }).own).toBe(true)
+    expect(findWaymark(deck, 'my-2')).toBe(toned)
   })
 })

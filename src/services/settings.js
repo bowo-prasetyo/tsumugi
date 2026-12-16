@@ -10,7 +10,8 @@ export const MOODS = ['restorative', 'neighborly', 'service', 'recentering']
 export const PREFERENCES = {
   locale: { values: ['en', 'ja', 'id'], fallback: null },
   theme: { values: ['system', 'washi', 'sumi'], fallback: 'system' },
-  focusMood: { values: ['all', ...MOODS], fallback: 'all' },
+  // 'own' shows only the visitor's own cards (design §4.2).
+  focusMood: { values: ['all', ...MOODS, 'own'], fallback: 'all' },
 }
 
 function store() {

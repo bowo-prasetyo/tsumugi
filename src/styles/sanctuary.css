@@ -270,7 +270,9 @@ select {
   gap: 0.5rem;
   border: 0;
   padding: 0;
-  margin: 0;
+  /* Only the sides and bottom: inside .stack, the top margin spaces it from what comes before. */
+  margin-inline: 0;
+  margin-bottom: 0;
 }
 .choices legend {
   font-size: 0.9rem;

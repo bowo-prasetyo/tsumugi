@@ -1,7 +1,11 @@
-// The curated deck of paired waymarks (design §3.4, §4.1): an inward question,
-// an outward gesture, and a smaller, at-home form of that gesture.
-import { loadData } from './data.js'
+// The deck of paired waymarks (design §3.4, §4.1): an inward question, an
+// outward gesture, and a smaller, at-home form of that gesture. The curated
+// cards come from waymarks.json; the visitor's own cards (§3.6) from the
+// `waymarks` store, and join the deck after the curated ones.
+import { loadData, localized } from './data.js'
 import { MOODS } from './settings.js'
+import { listCards } from './storage.js'
+import { toDeckCard } from './cards.js'
 
 export { MOODS }
 
@@ -10,9 +14,28 @@ export async function loadWaymarks(fetcher) {
   return Array.isArray(data?.waymarks) ? data.waymarks : []
 }
 
-/** Waymarks of one mood, or all of them for 'all'. */
+/**
+ * The whole deck: curated cards, then the visitor's own. If the curated file
+ * cannot be loaded, the visitor's own cards are still there; `failed` says so.
+ */
+export async function loadDeck(fetcher) {
+  const [curated, own] = await Promise.allSettled([loadWaymarks(fetcher), listCards()])
+  return {
+    deck: [...(curated.status === 'fulfilled' ? curated.value : []), ...(own.status === 'fulfilled' ? own.value.map(toDeckCard) : [])],
+    failed: curated.status === 'rejected',
+  }
+}
+
+/** Waymarks of one mood, all of them for 'all', or the visitor's own for 'own'. */
 export function filterByMood(waymarks, mood = 'all') {
-  return mood === 'all' ? waymarks : waymarks.filter((w) => w.mood === mood)
+  if (mood === 'all') return waymarks
+  if (mood === 'own') return waymarks.filter((w) => w.own)
+  return waymarks.filter((w) => w.mood === mood)
+}
+
+/** One strand of a waymark in the visitor's language: { text, lang }. */
+export function strand(waymark, field, locale) {
+  return localized(waymark?.[field], locale, waymark?.lang)
 }
 
 /** The visitor's local date, as YYYY-MM-DD. */

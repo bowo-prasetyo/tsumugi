@@ -17,6 +17,11 @@ const { t, locale } = useI18n()
       </ul>
     </section>
 
+    <section aria-labelledby="compass-title">
+      <h2 id="compass-title">{{ t('about.compassTitle') }}</h2>
+      <p>{{ t('about.compass') }}</p>
+    </section>
+
     <section aria-labelledby="not-medical-title" class="panel">
       <h2 id="not-medical-title">{{ t('about.notMedicalTitle') }}</h2>
       <p>{{ t('about.notMedical') }}</p>

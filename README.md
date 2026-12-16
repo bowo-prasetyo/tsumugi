@@ -6,6 +6,8 @@
 
 Tsumugi is a quiet, private web app. Each day it offers a card with two strands: a question to hold inside, and a small kindness to carry out, always with a smaller way that can be done from home, alone, in a few minutes. If you like, you keep a private thread of how the two met.
 
+On the **Compass** page you can pin one short direction for your care above each day's card, read in a single sentence which way your thread has leaned lately (words only, never numbers), and make cards of your own to join the deck.
+
 No accounts, no tracking, no streaks or scores. Everything stays in your browser, and it works offline.
 
 **Live:** https://bowo-prasetyo.github.io/tsumugi/ · [日本語](https://bowo-prasetyo.github.io/tsumugi/ja/) · [Bahasa Indonesia](https://bowo-prasetyo.github.io/tsumugi/id/)
@@ -52,6 +54,7 @@ npm run check
 
 * [docs/DESIGN.md](docs/DESIGN.md): the design.
 * [docs/PHASE1.md](docs/PHASE1.md): how Phase 1 is built and checked.
+* [docs/PHASE2.md](docs/PHASE2.md): how Phase 2 (the Compass, the rhythm view, your own cards) is built and checked.
 * [docs/BRAND.md](docs/BRAND.md): the mark, colours and type.
 
 ## License

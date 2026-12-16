@@ -8,8 +8,7 @@ import { useI18n } from '../i18n/index.js'
 import { useLogLock } from '../composables/useLogLock.js'
 import { addThread, listThreads, removeThread, updateThread } from '../services/storage.js'
 import { MAX_FIELD_LENGTH, TEXT_FIELDS, ThreadTextError, dimensionOf } from '../services/threads.js'
-import { findWaymark, loadWaymarks } from '../services/waymarks.js'
-import { localized } from '../services/data.js'
+import { findWaymark, loadDeck, strand } from '../services/waymarks.js'
 import LogLock from '../components/LogLock.vue'
 import DataPanel from '../components/DataPanel.vue'
 
@@ -33,7 +32,7 @@ const linkedId = computed(() => (typeof route.query.waymark === 'string' ? route
 const linked = computed(() => (linkedId.value ? findWaymark(waymarks.value, linkedId.value) : null))
 const waymarkQuestion = (id) => {
   const w = findWaymark(waymarks.value, id)
-  return w ? localized(w.inward, locale.value) : null
+  return w ? strand(w, 'inward', locale.value) : null
 }
 
 const HINTS = { inwardNote: 'log.inwardHint', outwardStep: 'log.outwardHint', reflection: 'log.reflectionHint' }
@@ -44,8 +43,8 @@ async function refresh() {
 }
 
 onMounted(async () => {
-  loadWaymarks()
-    .then((list) => (waymarks.value = list))
+  loadDeck()
+    .then(({ deck }) => (waymarks.value = deck))
     .catch(() => {})
   await refresh()
 })
@@ -116,7 +115,7 @@ function showMessage(text) {
         <h2 id="new-title">{{ t('log.newTitle') }}</h2>
         <div v-if="linked" class="linked">
           <p class="small muted">{{ t('log.fromWaymark') }}</p>
-          <p class="question" :lang="localized(linked.inward, locale).lang">{{ localized(linked.inward, locale).text }}</p>
+          <p class="question" :lang="waymarkQuestion(linked.id).lang">{{ waymarkQuestion(linked.id).text }}</p>
           <button type="button" class="quiet small" @click="unlink">{{ t('log.unlink') }}</button>
         </div>
         <form class="entry-form" @submit.prevent="save">

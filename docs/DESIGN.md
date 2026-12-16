@@ -2,14 +2,18 @@
 
 | | |
 |---|---|
-| **Document version** | 1.1 (Revised after review against the sibling repositories) |
-| **Status** | Concept / Phase 1 ready for implementation |
+| **Document version** | 1.2 (Updated as Phase 2 was built) |
+| **Status** | Phases 1 and 2 built (see [PHASE1.md](PHASE1.md), [PHASE2.md](PHASE2.md)); Phase 3 planned |
 | **Companion projects** | [*Engawa*](https://github.com/bowo-prasetyo/engawa) (縁側), [*Tsugite*](https://github.com/bowo-prasetyo/tsugite) (継手), and [*Ishizue*](https://github.com/bowo-prasetyo/ishizue) (礎) — part of the same open-source sanctuary suite |
 | **License** | MPL-2.0 |
 | **Target hosting** | GitHub Pages (static, client-only) |
 | **Core stack** | Vue 3 (Composition API), Vue Router (hash mode), Vite, IndexedDB, Service Worker (PWA) |
 
-### Changes since 1.0
+### Changes in 1.2
+
+* The visitor's own cards are kept in a new `waymarks` store: the database moves to version 2 and records and backups to schema version 2 (§3, §3.5, §3.6).
+
+### Changes in 1.1
 
 * The home view is the **Spindle** (`SpindleView.vue`), not the "Loom": Tsugite already has a fable *Loom* (`LoomView.vue`, `loom.js`), and *tsumugi* is spinning, not weaving (§1.1, §4.1).
 * The Tsugite fragment export now follows the Ishizue pattern exactly: a shared fixture in both repositories, a `TSUMUGI_BRIDGE.md` and `tsumugiBridge.js` on Tsugite's side, Tsugite ships first, and fragments arrive in Tsugite as `kind: "tsumugi"` (Tsugite's own `line` kind means a verse stanza) (§4.3, §7).
@@ -160,7 +164,7 @@ Absolute URLs come from `package.json` `"homepage"`, or `TSUMUGI_SITE_URL` for a
 
 ## 3. Data Model (`tsumugi` IndexedDB & `localStorage`)
 
-Every record and backup carries `schemaVersion` so later phases can migrate data cleanly. The database is created at version 1 with **both** the `threads` and `compass` stores, even though the Compass feature arrives in Phase 2, so Phase 2 needs no migration.
+Every record and backup carries `schemaVersion` so later phases can migrate data cleanly. The database was created at version 1 with **both** the `threads` and `compass` stores, so the Compass needed no migration. Version 2 (Phase 2) adds a third store, `waymarks`, for the visitor's own cards (§3.6); the upgrade only creates that store and leaves existing records as they are. Records and backups are at schema version 2.
 
 ### 3.1 Thread Entries (`threads` store in `tsumugi` IndexedDB)
 
@@ -236,10 +240,32 @@ Short personal intentions written by the visitor—reminders of the direction th
 
 ### 3.5 Export Format & Schema Versioning
 
-* JSON backups use `{ "app": "tsumugi", "schemaVersion": N, "exportedAt": ms, "threads": [...], "compass": [...] }`.
+* JSON backups use `{ "app": "tsumugi", "schemaVersion": N, "exportedAt": ms, "threads": [...], "compass": [...], "waymarks": [...] }`. `waymarks` (the visitor's own cards, §3.6) arrived with version 2; a version 1 backup is brought forward with none. A Phase 1 Tsumugi refuses a version 2 backup as newer, rather than silently leaving the visitor's own cards out.
 * Import accepts any version up to the current one and migrates forward; newer schema versions are refused cleanly with a clear message. Duplicate IDs are skipped rather than overwritten.
 * Clean Markdown export formats Thread entries chronologically with their inward and outward notes clearly separated.
 * The Tsugite fragment file (Phase 3) is a separate shape with its own `kind` and `schemaVersion` (§4.3); it is never mistaken for a backup.
+
+### 3.6 The Visitor's Own Cards (`waymarks` store in `tsumugi` IndexedDB, Phase 2)
+
+```json
+{
+  "schemaVersion": 2,
+  "id": "my-uuid",
+  "createdAt": 1797142020000,
+  "updatedAt": 1797142020000,
+  "mood": "neighborly",
+  "inward": "What has the week been asking of me?",
+  "outward": "Call someone I have not heard from in a while, on Sunday.",
+  "outwardAtHome": "Write them a short message, even if I send it later.",
+  "locale": "en"
+}
+```
+
+* The same shape as a curated waymark (§3.4), except that the words are plain strings in the language the visitor wrote them in (`locale`), not one per language.
+* `inward` and `outward` are required (a card is a pair); `outwardAtHome` may be `""`. Each is trimmed and capped at 280 characters.
+* `mood` is one of the four tones, or `null` ("leave open").
+* Ids start with `my-`, so they never meet a curated id (`wm-…`). A thread entry's `waymarkId` may name one; if the card is deleted, the entry stays and simply shows no question.
+* The writing rules for curated outward waymarks (§4.1) are not enforced on the visitor's own words.
 
 ---
 
@@ -363,9 +389,13 @@ tsumugi/
 │   │   ├── AppHeader.vue
 │   │   ├── BrandMark.vue
 │   │   ├── WaymarkCard.vue       # the paired inward/outward card
-│   │   └── LogLock.vue           # optional Thread Log lock (after Engawa's JournalLock)
+│   │   ├── LogLock.vue           # optional Thread Log lock (after Engawa's JournalLock)
+│   │   ├── ThreadRhythm.vue      # Phase 2: the rhythm sentence and woven line
+│   │   └── OwnCards.vue          # Phase 2: make, edit and delete the visitor's own cards
 │   ├── services/
-│   │   ├── storage.js            # IndexedDB "tsumugi" (threads & compass stores) & migrations
+│   │   ├── storage.js            # IndexedDB "tsumugi" (threads, compass & waymarks stores) & migrations
+│   │   ├── cards.js              # Phase 2: the visitor's own cards: validation, deck shape
+│   │   ├── rhythm.js             # Phase 2: the words-only rhythm and the woven line
 │   │   ├── settings.js           # localStorage, "tsumugi:" prefix only
 │   │   ├── clear.js              # prefix-only clear-all (§2.2)
 │   │   ├── exporter.js           # versioned JSON, Markdown & Phase 3 Tsugite fragment export
@@ -384,7 +414,9 @@ tsumugi/
 │       └── NotFoundView.vue
 ├── tests/
 │   ├── isolation.test.js         # clear-all leaves Engawa, Tsugite & Ishizue data intact
-│   ├── storage.test.js           # stores, migrations, atomic Compass pinning
+│   ├── storage.test.js           # stores, migrations, atomic Compass pinning, own cards
+│   ├── rhythm.test.js            # Phase 2: rhythm words, no numbers, the woven line
+│   ├── compass.test.js           # Phase 2: Compass page, pinned direction, own cards, About
 │   ├── threads.test.js           # dimensionOf(), field limits
 │   ├── exporter.test.js          # JSON/Markdown export/import round trip & migrations
 │   ├── data.test.js              # waymarks.json shape, outwardAtHome present in every locale

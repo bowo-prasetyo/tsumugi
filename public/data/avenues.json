@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "avenues": [
+    {
+      "id": "av-local-life",
+      "setting": "nearby",
+      "title": {
+        "en": "Local gatherings",
+        "ja": "地域の集まり",
+        "id": "Kegiatan di sekitar"
+      },
+      "invitation": {
+        "en": "Street markets, festivals, open days and neighbourhood meetings are small doors into local life. Going once, staying a while and greeting one person there is enough.",
+        "ja": "朝市、祭り、施設の公開日、町内の集まりは、地域の暮らしへの小さな入り口です。一度行って、少しとどまり、そこで誰か一人にあいさつする。それで十分です。",
+        "id": "Pasar kaget, perayaan, hari terbuka, dan pertemuan warga adalah pintu kecil menuju kehidupan sekitar. Datang sekali, tinggal sebentar, dan menyapa satu orang di sana sudah cukup."
+      },
+      "carry": {
+        "en": "What makes a place feel like somewhere I belong?",
+        "ja": "どんなとき、その場所を自分の居場所だと感じるだろう。",
+        "id": "Apa yang membuat sebuah tempat terasa seperti tempatku juga?"
+      },
+      "atHome": {
+        "en": "Read a local news page or an online notice board, and notice one thing people near you care about.",
+        "ja": "地域のニュースやオンラインの掲示板を読み、近くの人たちが大切にしていることを一つ見つける。",
+        "id": "Baca berita lokal atau papan pengumuman daring, lalu perhatikan satu hal yang dipedulikan orang-orang di sekitarmu."
+      }
+    },
+    {
+      "id": "av-clean-up",
+      "setting": "nearby",
+      "title": {
+        "en": "A shared clean-up",
+        "ja": "みんなでの清掃",
+        "id": "Bersih-bersih bersama"
+      },
+      "invitation": {
+        "en": "Some neighbourhoods have a clean-up morning for a street, a riverbank or a park. If one is near and it feels right, you might join for an hour, or pick up a little litter on a walk you were taking anyway.",
+        "ja": "通りや川辺、公園をみんなで掃除する朝がある地域もあります。近くにあって気が向けば、一時間だけ加わってみる。あるいは、もともと歩く道で少しだけごみを拾う。",
+        "id": "Di beberapa lingkungan ada pagi bersih-bersih untuk jalan, tepi sungai, atau taman. Kalau ada yang dekat dan terasa pas, kamu bisa ikut satu jam saja, atau memungut sedikit sampah di jalan yang memang kamu lewati."
+      },
+      "carry": {
+        "en": "What do I notice about a place when I care for it with my hands?",
+        "ja": "手を使って場所の世話をすると、その場所の何に気づくだろう。",
+        "id": "Apa yang kusadari tentang sebuah tempat ketika aku merawatnya dengan tanganku?"
+      },
+      "atHome": {
+        "en": "Tidy one small corner where you live, slowly, as if it were shared with someone.",
+        "ja": "住まいの小さな一角を、誰かと分かち合う場所のつもりで、ゆっくり整える。",
+        "id": "Rapikan satu sudut kecil tempat tinggalmu dengan pelan, seolah-olah tempat itu dibagi dengan seseorang."
+      }
+    },
+    {
+      "id": "av-shared-meal",
+      "setting": "nearby",
+      "title": {
+        "en": "Shared meals",
+        "ja": "みんなで囲む食事",
+        "id": "Makan bersama"
+      },
+      "invitation": {
+        "en": "Community kitchens and some neighbourhood groups hold meals where anyone may come to eat, or help to cook or wash up. Coming as a guest is taking part too.",
+        "ja": "地域食堂や近所の集まりには、誰でも食べに来たり、料理や片づけを手伝ったりできる食事の場があります。お客として行くことも、立派な参加です。",
+        "id": "Dapur umum dan beberapa kelompok warga mengadakan makan bersama, tempat siapa pun boleh datang untuk makan, atau membantu memasak dan mencuci piring. Datang sebagai tamu juga termasuk ikut serta."
+      },
+      "carry": {
+        "en": "What changes when a meal is shared with people I do not know yet?",
+        "ja": "まだ知らない人と食事を分かち合うと、何が変わるだろう。",
+        "id": "Apa yang berubah ketika makanan dibagi dengan orang yang belum kukenal?"
+      },
+      "atHome": {
+        "en": "Eat one meal slowly, and think of the many hands that brought it to you.",
+        "ja": "一度の食事をゆっくり食べ、それを届けてくれた多くの手を思う。",
+        "id": "Makan satu kali dengan pelan, dan pikirkan banyak tangan yang membawanya kepadamu."
+      }
+    },
+    {
+      "id": "av-park-walk",
+      "setting": "outdoors",
+      "title": {
+        "en": "A walk where others walk",
+        "ja": "人が行き交う場所を歩く",
+        "id": "Berjalan di tempat orang lain berjalan"
+      },
+      "invitation": {
+        "en": "Parks, riverside paths and public gardens belong to everyone. Walking slowly where others walk, sit and play is a quiet way of sharing a place.",
+        "ja": "公園や川沿いの道、公共の庭は、みんなのものです。人が歩き、座り、遊ぶところをゆっくり歩くことは、場所を分かち合う静かなやり方です。",
+        "id": "Taman, jalan setapak di tepi sungai, dan kebun umum adalah milik semua orang. Berjalan pelan di tempat orang lain berjalan, duduk, dan bermain adalah cara hening untuk berbagi tempat."
+      },
+      "carry": {
+        "en": "Who else is here, and what is this place giving each of us?",
+        "ja": "ほかに誰がいて、この場所はそれぞれに何を与えているだろう。",
+        "id": "Siapa lagi yang ada di sini, dan apa yang diberikan tempat ini kepada kami masing-masing?"
+      },
+      "atHome": {
+        "en": "Open a window, or stand at a doorway, for a few minutes and listen to the life outside.",
+        "ja": "数分だけ窓を開けるか戸口に立って、外の暮らしの音に耳をすます。",
+        "id": "Buka jendela, atau berdiri di ambang pintu, selama beberapa menit dan dengarkan kehidupan di luar."
+      }
+    },
+    {
+      "id": "av-garden",
+      "setting": "outdoors",
+      "title": {
+        "en": "Community gardens",
+        "ja": "コミュニティガーデン",
+        "id": "Kebun bersama"
+      },
+      "invitation": {
+        "en": "Community gardens and allotments often have open days or shared beds, where people grow food and flowers side by side. A first visit can be just looking.",
+        "ja": "コミュニティガーデンや市民農園には、公開日や共同の畑があることが多く、人々が並んで野菜や花を育てています。最初は見るだけでもかまいません。",
+        "id": "Kebun bersama sering punya hari terbuka atau bedeng bersama, tempat orang menanam sayur dan bunga berdampingan. Kunjungan pertama boleh sekadar melihat-lihat."
+      },
+      "carry": {
+        "en": "What grows when nobody hurries it?",
+        "ja": "誰も急かさないとき、何が育つだろう。",
+        "id": "Apa yang tumbuh ketika tak ada yang menggegasnya?"
+      },
+      "atHome": {
+        "en": "Look after one living thing: a pot of herbs, a cutting in water, or seeds on a sunny sill.",
+        "ja": "生きているものを一つ世話する。ハーブの鉢、水にさした挿し穂、日の当たる窓辺の種。",
+        "id": "Rawat satu makhluk hidup: sepot tanaman bumbu, setek di dalam air, atau biji di ambang jendela yang terkena matahari."
+      }
+    },
+    {
+      "id": "av-library",
+      "setting": "learning",
+      "title": {
+        "en": "The library and its notice board",
+        "ja": "図書館とその掲示板",
+        "id": "Perpustakaan dan papan pengumumannya"
+      },
+      "invitation": {
+        "en": "Public libraries are among the few places anyone may sit without buying anything. Their notice boards often list reading groups, talks and other quiet ways to meet people.",
+        "ja": "公共図書館は、何も買わずに誰でも座っていられる数少ない場所の一つです。掲示板には、読書会や講座など、人と出会う静かな機会がよく載っています。",
+        "id": "Perpustakaan umum adalah salah satu dari sedikit tempat di mana siapa pun boleh duduk tanpa membeli apa pun. Papan pengumumannya sering memuat kelompok baca, ceramah, dan cara-cara tenang lain untuk bertemu orang."
+      },
+      "carry": {
+        "en": "What would I like to learn alongside other people, rather than alone?",
+        "ja": "ひとりでではなく、人と一緒に学んでみたいことは何だろう。",
+        "id": "Apa yang ingin kupelajari bersama orang lain, bukan sendirian?"
+      },
+      "atHome": {
+        "en": "If your library has an online catalogue or events page, browse it and note one group or talk that interests you.",
+        "ja": "図書館にオンラインの蔵書検索や催しのページがあれば眺めて、気になる会や講座を一つ書きとめる。",
+        "id": "Kalau perpustakaanmu punya katalog atau halaman acara daring, lihat-lihatlah dan catat satu kelompok atau ceramah yang menarik bagimu."
+      }
+    },
+    {
+      "id": "av-repair",
+      "setting": "learning",
+      "title": {
+        "en": "Repair and skill sharing",
+        "ja": "修理と技の分かち合い",
+        "id": "Memperbaiki dan berbagi keterampilan"
+      },
+      "invitation": {
+        "en": "Repair cafés and skill-sharing sessions bring people together to mend clothes, bicycles and small appliances, and to teach each other how.",
+        "ja": "リペアカフェや技を教え合う集まりでは、服や自転車、小さな家電を一緒に直し、そのやり方を教え合います。",
+        "id": "Kafe reparasi dan sesi berbagi keterampilan mempertemukan orang untuk memperbaiki pakaian, sepeda, dan alat kecil, sambil saling mengajari caranya."
+      },
+      "carry": {
+        "en": "What do I know how to do that someone else might like to learn?",
+        "ja": "わたしができることで、誰かが学びたいと思うかもしれないことは何だろう。",
+        "id": "Apa yang bisa kulakukan yang mungkin ingin dipelajari orang lain?"
+      },
+      "atHome": {
+        "en": "Mend one small thing: a loose button, a wobbly chair leg or a torn page.",
+        "ja": "小さなものを一つ直す。取れかけたボタン、ぐらつく椅子の脚、破れたページ。",
+        "id": "Perbaiki satu benda kecil: kancing yang longgar, kaki kursi yang goyang, atau halaman yang sobek."
+      }
+    },
+    {
+      "id": "av-language",
+      "setting": "learning",
+      "title": {
+        "en": "Conversation groups",
+        "ja": "会話の集まり",
+        "id": "Kelompok percakapan"
+      },
+      "invitation": {
+        "en": "Language exchanges and conversation groups pair people learning each other’s languages. People new to a place often find their first friends this way.",
+        "ja": "言語交換や会話の集まりでは、互いの言葉を学ぶ人どうしが組みになります。土地に来たばかりの人が、最初の友だちに出会うこともよくあります。",
+        "id": "Pertukaran bahasa dan kelompok percakapan memasangkan orang-orang yang saling mempelajari bahasa satu sama lain. Orang yang baru tiba di suatu tempat sering menemukan teman pertamanya dengan cara ini."
+      },
+      "carry": {
+        "en": "How do I listen when someone is still finding their words?",
+        "ja": "誰かがまだ言葉を探しているとき、わたしはどう聴いているだろう。",
+        "id": "Bagaimana aku mendengarkan ketika seseorang masih mencari kata-katanya?"
+      },
+      "atHome": {
+        "en": "Learn to say thank you, or good morning, in a language spoken by people near you.",
+        "ja": "近くに暮らす人たちの言葉で、「ありがとう」か「おはよう」を言えるようにする。",
+        "id": "Belajarlah mengucapkan terima kasih, atau selamat pagi, dalam bahasa yang dipakai orang-orang di sekitarmu."
+      }
+    },
+    {
+      "id": "av-volunteer",
+      "setting": "giving",
+      "title": {
+        "en": "An hour of help",
+        "ja": "一時間の手助け",
+        "id": "Satu jam membantu"
+      },
+      "invitation": {
+        "en": "Food banks, animal shelters and charity shops often welcome help for an hour or two, with no experience needed. You might ask what a first visit looks like, and try once before deciding anything.",
+        "ja": "フードバンクや動物の保護施設、チャリティショップでは、経験がなくても一、二時間の手助けを歓迎していることがよくあります。最初の訪問がどんなものかを尋ねて、何かを決める前に一度試してみてもいいでしょう。",
+        "id": "Bank makanan, penampungan hewan, dan toko amal sering menyambut bantuan satu atau dua jam, tanpa perlu pengalaman. Kamu bisa menanyakan seperti apa kunjungan pertama, dan mencoba sekali sebelum memutuskan apa pun."
+      },
+      "carry": {
+        "en": "What kind of help do I enjoy giving, not only feel I ought to give?",
+        "ja": "義務感からではなく、わたしが喜んでできる手助けはどんなものだろう。",
+        "id": "Bantuan seperti apa yang senang kuberikan, bukan hanya yang kurasa wajib kuberikan?"
+      },
+      "atHome": {
+        "en": "Many groups welcome help online or by phone, such as translating or writing letters to people who are lonely. Look for one, without signing up for anything yet.",
+        "ja": "翻訳や、さびしい思いをしている人への手紙など、オンラインや電話での手助けを歓迎する団体も多くあります。まだ何も申し込まずに、一つ探してみる。",
+        "id": "Banyak kelompok menyambut bantuan secara daring atau lewat telepon, misalnya menerjemahkan atau menulis surat untuk orang yang kesepian. Carilah satu, tanpa mendaftar apa pun dulu."
+      }
+    },
+    {
+      "id": "av-pass-it-on",
+      "setting": "giving",
+      "title": {
+        "en": "Passing things on",
+        "ja": "ものを手渡す",
+        "id": "Meneruskan barang"
+      },
+      "invitation": {
+        "en": "Swap shelves, community fridges and free-to-take boxes let things go on being useful. Giving away one thing that is no longer needed is a small, real kind of care.",
+        "ja": "交換棚やコミュニティ冷蔵庫、ご自由にお持ちくださいの箱は、ものが役に立ち続けるのを助けます。もう要らないものを一つ手渡すことは、小さくても確かな思いやりです。",
+        "id": "Rak tukar, kulkas bersama, dan kotak ambil-gratis membuat barang tetap berguna. Memberikan satu barang yang tak lagi diperlukan adalah bentuk kepedulian yang kecil tapi nyata."
+      },
+      "carry": {
+        "en": "What am I holding on to that someone else could use?",
+        "ja": "誰かの役に立つかもしれないのに、わたしが手放さずにいるものは何だろう。",
+        "id": "Apa yang masih kusimpan padahal bisa dipakai orang lain?"
+      },
+      "atHome": {
+        "en": "Set aside one thing in good condition that is no longer needed, ready for when a chance to give it comes.",
+        "ja": "まだ使える要らないものを一つ取り分けておき、手渡す機会が来たときに備える。",
+        "id": "Sisihkan satu barang yang masih bagus dan tak lagi diperlukan, siap diberikan ketika kesempatan datang."
+      }
+    }
+  ]
+}

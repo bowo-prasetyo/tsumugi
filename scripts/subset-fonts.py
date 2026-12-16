@@ -31,6 +31,7 @@ WEIGHTS = {400: "ShipporiMincho-Regular.ttf", 600: "ShipporiMincho-SemiBold.ttf"
 def text_sources():
     yield from sorted((ROOT / "src" / "i18n").glob("*.js"))
     yield ROOT / "public" / "data" / "waymarks.json"  # the two strands on the Spindle
+    yield ROOT / "public" / "data" / "avenues.json"  # titles and questions on the Avenues page
     yield ROOT / "public" / "data" / "support.json"  # helpline names are headings
 
 

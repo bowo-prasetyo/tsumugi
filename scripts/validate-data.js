@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-// Validates the data in public/data (design §2.3, §3.4, docs/PHASE1.md §5).
-//   npm run validate:data       waymarks.json and support.json
+// Validates the data in public/data (design §2.3, §3.4, §4.3, docs/PHASE1.md §5,
+// docs/PHASE3.md).
+//   npm run validate:data       waymarks.json, avenues.json and support.json
 //   npm run validate:upstream   also checks that support.json still matches
-//                               Engawa's, which is the source of truth
+//                               Engawa's, which is the source of truth, and that
+//                               the Tsugite example file still matches Tsugite's
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
@@ -13,6 +15,9 @@ export const SUPPORT_MAX_AGE_DAYS = 183
 export const MOODS = ['restorative', 'neighborly', 'service', 'recentering']
 export const WAYMARK_MAX = { inward: 160, outward: 200, outwardAtHome: 160 }
 export const ENGAWA_SUPPORT_URL = 'https://raw.githubusercontent.com/bowo-prasetyo/engawa/main/public/data/support.json'
+export const SETTINGS = ['nearby', 'outdoors', 'learning', 'giving']
+export const AVENUE_MAX = { title: 60, invitation: 260, carry: 120, atHome: 200 }
+export const TSUGITE_FIXTURE_URL = 'https://raw.githubusercontent.com/bowo-prasetyo/tsugite/main/tests/fixtures/tsumugi-for-tsugite.json'
 
 const isNonEmpty = (v) => typeof v === 'string' && v.trim().length > 0
 const isHttpsUrl = (v) => {
@@ -77,6 +82,41 @@ export function validateWaymarks(data) {
   return errors
 }
 
+/**
+ * avenues.json: timeless ways into community and nature (design §4.3).
+ * Every avenue has an at-home or online form, and its words follow the same
+ * rules as outward waymarks (§4.1).
+ */
+export function validateAvenues(data) {
+  const file = 'avenues.json'
+  const errors = []
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return [`${file}: must be an object with schemaVersion and avenues`]
+  if (data.schemaVersion !== 1) errors.push(`${file}: schemaVersion must be 1`)
+  const { avenues } = data
+  if (!Array.isArray(avenues) || avenues.length === 0) return [...errors, `${file}: avenues must be a non-empty array`]
+  checkIds(avenues, file, errors)
+  avenues.forEach((a, i) => {
+    const where = `${file}[${i}] (${a?.id})`
+    if (!/^av-/.test(a?.id ?? '')) errors.push(`${where}: id must start with "av-"`)
+    for (const key of Object.keys(a ?? {})) {
+      if (!['id', 'setting', ...Object.keys(AVENUE_MAX)].includes(key)) errors.push(`${where}: "${key}" is not allowed`)
+    }
+    if (!SETTINGS.includes(a?.setting)) errors.push(`${where}: setting must be one of ${SETTINGS.join(', ')}`)
+    for (const [field, max] of Object.entries(AVENUE_MAX)) localizedRequired(a?.[field], `${where}: ${field}`, max, errors)
+    for (const field of ['invitation', 'atHome']) {
+      const en = a?.[field]?.en ?? ''
+      if (OBLIGATION.test(en)) errors.push(`${where}: ${field}.en sounds like an obligation ("${en.match(OBLIGATION)[0]}"); invite instead`)
+      if (ASSUMED.test(en)) errors.push(`${where}: ${field}.en assumes the visitor has "${en.match(ASSUMED)[0]}"; say "someone" instead`)
+    }
+    // Low barrier (§4.1): no money required.
+    if (/\b(buy|pay|fee|donate money|ticket)\b/i.test(a?.invitation?.en ?? '')) errors.push(`${where}: invitation.en mentions spending money; avenues need none`)
+  })
+  for (const setting of SETTINGS) {
+    if (!avenues.some((a) => a?.setting === setting)) errors.push(`${file}: no avenue has setting "${setting}"`)
+  }
+  return errors
+}
+
 export function validateSupport(entries, today = new Date()) {
   const errors = []
   const warnings = []
@@ -129,14 +169,29 @@ export async function checkUpstream(local, fetcher = globalThis.fetch) {
   return ["public/data/support.json differs from Engawa's, which is the source of truth. Run `npm run sync:support` and commit the result."]
 }
 
+/**
+ * The example file for Tsugite must be byte-identical in both repositories
+ * (design §4.3, §7). Tsugite ships first, so its copy is the reference.
+ */
+export async function checkTsugiteFixture(local, fetcher = globalThis.fetch) {
+  const response = await fetcher(TSUGITE_FIXTURE_URL)
+  if (!response.ok) return [`could not fetch Tsugite's tsumugi-for-tsugite.json (${response.status})`]
+  if (sha256(await response.text()) === sha256(local)) return []
+  return ["tests/fixtures/tsumugi-for-tsugite.json differs from Tsugite's copy. Change the contract on both sides together (docs/TSUGITE_CONTRACT.md)."]
+}
+
 async function main() {
   const dataDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'data')
   const raw = (name) => readFileSync(join(dataDir, name), 'utf8')
-  const errors = [...validateWaymarks(JSON.parse(raw('waymarks.json')))]
+  const errors = [...validateWaymarks(JSON.parse(raw('waymarks.json'))), ...validateAvenues(JSON.parse(raw('avenues.json')))]
   const support = validateSupport(JSON.parse(raw('support.json')))
   errors.push(...support.errors)
   for (const w of support.warnings) console.warn(`warning: ${w}`)
-  if (process.argv.includes('--check-upstream')) errors.push(...(await checkUpstream(raw('support.json'))))
+  if (process.argv.includes('--check-upstream')) {
+    errors.push(...(await checkUpstream(raw('support.json'))))
+    const fixture = readFileSync(join(dataDir, '..', '..', 'tests', 'fixtures', 'tsumugi-for-tsugite.json'), 'utf8')
+    errors.push(...(await checkTsugiteFixture(fixture)))
+  }
   if (errors.length) {
     for (const e of errors) console.error(`error: ${e}`)
     process.exit(1)

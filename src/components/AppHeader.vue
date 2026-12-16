@@ -21,6 +21,7 @@ const { theme, setTheme, THEMES } = usePreferences()
       <RouterLink to="/" class="today">{{ t('nav.home') }}</RouterLink>
       <RouterLink to="/log">{{ t('nav.log') }}</RouterLink>
       <RouterLink to="/compass">{{ t('nav.compass') }}</RouterLink>
+      <RouterLink to="/avenues">{{ t('nav.avenues') }}</RouterLink>
       <RouterLink to="/about">{{ t('nav.about') }}</RouterLink>
       <RouterLink to="/support" class="support">{{ t('nav.support') }}</RouterLink>
     </nav>

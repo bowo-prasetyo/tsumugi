@@ -1,6 +1,6 @@
 // Versioned JSON backup and import, and a Markdown copy of the thread
 // (design §3.5). A backup holds the thread, the Compass and the visitor's
-// own cards. The Tsugite fragment file arrives in Phase 3 (§4.3).
+// own cards. Also the file for Tsugite (§4.3), which is not a backup. The Tsugite fragment file arrives in Phase 3 (§4.3).
 import { SCHEMA_VERSION } from './storage.js'
 import { dimensionOf } from './threads.js'
 
@@ -84,6 +84,66 @@ export function toMarkdown(threads, { labels, locale = 'en', now = Date.now(), w
   return `${lines.join('\n').trimEnd()}\n`
 }
 
+// --- For Tsugite (design §4.3, docs/TSUGITE_CONTRACT.md) ---------------------
+// A separate format from the backup: chosen words from chosen entries,
+// offered to Tsugite as a file. Tsugite reads it with its tsumugiBridge.js and
+// never opens this app's database. Change it only together with Tsugite's
+// docs/TSUMUGI_BRIDGE.md and the shared tests/fixtures/tsumugi-for-tsugite.json.
+
+export const TSUGITE_KIND = 'tsugite-fragments'
+export const TSUGITE_SCHEMA_VERSION = 1
+/** The longest text that may travel to Tsugite. */
+export const MAX_FRAGMENT_LENGTH = 280
+/** Tsugite's fragment id is "tsumugi-" + the thread id, at most 100 characters. */
+export const MAX_THREAD_ID_LENGTH = 92
+/** Which text of an entry each strand is. */
+export const STRAND_FIELDS = { inward: 'inwardNote', outward: 'outwardStep', reflection: 'reflection' }
+/** The order a default is looked for in (design §4.3). */
+const DEFAULT_ORDER = ['reflection', 'inward', 'outward']
+
+/**
+ * Each strand of an entry, and whether it can travel: 'ok', 'empty' or
+ * 'tooLong'. An entry whose id is too long for Tsugite can send nothing.
+ */
+export function strandStates(entry) {
+  const idTooLong = typeof entry?.id !== 'string' || entry.id.length > MAX_THREAD_ID_LENGTH
+  const states = {}
+  for (const [strand, field] of Object.entries(STRAND_FIELDS)) {
+    const text = typeof entry?.[field] === 'string' ? entry[field].trim() : ''
+    states[strand] = text === '' ? 'empty' : text.length > MAX_FRAGMENT_LENGTH || idTooLong ? 'tooLong' : 'ok'
+  }
+  return states
+}
+
+/** The strand that travels unless the visitor chooses another: the reflection, else the inward note, else the outward step. */
+export function defaultStrand(entry) {
+  const states = strandStates(entry)
+  return DEFAULT_ORDER.find((strand) => states[strand] === 'ok') ?? null
+}
+
+/** One chosen text of a thread entry as a Tsugite fragment (TSUGITE_CONTRACT.md §2). */
+export function threadToFragment(entry, strand) {
+  if (strandStates(entry)[strand] !== 'ok') throw new Error(`Strand "${strand}" of this entry cannot be sent to Tsugite`)
+  return {
+    kind: 'line',
+    text: entry[STRAND_FIELDS[strand]].trim(),
+    locale: entry.locale,
+    createdAt: entry.createdAt,
+    source: { type: APP, threadId: entry.id, strand },
+  }
+}
+
+/**
+ * The file for Tsugite: the chosen entries, newest first, each with only the
+ * one text the visitor chose. `choices` is a list of { entry, strand }.
+ */
+export function toTsugiteFragments(choices, now = Date.now()) {
+  const fragments = [...choices]
+    .sort((a, b) => b.entry.createdAt - a.entry.createdAt)
+    .map(({ entry, strand }) => threadToFragment(entry, strand))
+  return JSON.stringify({ app: APP, kind: TSUGITE_KIND, schemaVersion: TSUGITE_SCHEMA_VERSION, exportedAt: now, fragments }, null, 2)
+}
+
 // --- Files -------------------------------------------------------------------
 
 const day = (now) => {
@@ -97,6 +157,10 @@ export function backupFileName(now = new Date()) {
 
 export function markdownFileName(now = new Date()) {
   return `tsumugi-thread-${day(now)}.md`
+}
+
+export function tsugiteFileName(now = new Date()) {
+  return `tsumugi-for-tsugite-${day(now)}.json`
 }
 
 /** Offer a file download in the browser. */

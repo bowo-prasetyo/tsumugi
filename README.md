@@ -8,6 +8,8 @@ Tsumugi is a quiet, private web app. Each day it offers a card with two strands:
 
 On the **Compass** page you can pin one short direction for your care above each day's card, read in a single sentence which way your thread has leaned lately (words only, never numbers), and make cards of your own to join the deck.
 
+The **Avenues** page is a timeless guide to everyday ways into shared life (a walk where others walk, a shared meal, the library, an hour of help), each with a question to carry along and a way to take part from home or online. And if you also use [Tsugite](https://github.com/bowo-prasetyo/tsugite), you can carry chosen words from your thread there as a file.
+
 No accounts, no tracking, no streaks or scores. Everything stays in your browser, and it works offline.
 
 **Live:** https://bowo-prasetyo.github.io/tsumugi/ · [日本語](https://bowo-prasetyo.github.io/tsumugi/ja/) · [Bahasa Indonesia](https://bowo-prasetyo.github.io/tsumugi/id/)
@@ -45,7 +47,7 @@ npm run check
 
 | Script | What it does |
 |---|---|
-| `npm run validate:upstream` | Also checks `public/data/support.json` against Engawa's |
+| `npm run validate:upstream` | Also checks `public/data/support.json` against Engawa's, and the example file in `tests/fixtures/` against Tsugite's |
 | `npm run sync:support` | Copies `support.json` from Engawa, the source of truth |
 | `npm run fonts` | Rebuilds the Shippori Mincho subset (needs `pip install fonttools brotli`) |
 | `npm run icons` | Renders the PNG icons and social preview (needs Playwright) |
@@ -55,6 +57,8 @@ npm run check
 * [docs/DESIGN.md](docs/DESIGN.md): the design.
 * [docs/PHASE1.md](docs/PHASE1.md): how Phase 1 is built and checked.
 * [docs/PHASE2.md](docs/PHASE2.md): how Phase 2 (the Compass, the rhythm view, your own cards) is built and checked.
+* [docs/PHASE3.md](docs/PHASE3.md): how Phase 3 (Avenues, For Tsugite) is built and checked.
+* [docs/TSUGITE_CONTRACT.md](docs/TSUGITE_CONTRACT.md): the file Tsumugi gives Tsugite.
 * [docs/BRAND.md](docs/BRAND.md): the mark, colours and type.
 
 ## License

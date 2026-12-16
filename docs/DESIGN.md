@@ -2,12 +2,17 @@
 
 | | |
 |---|---|
-| **Document version** | 1.2 (Updated as Phase 2 was built) |
-| **Status** | Phases 1 and 2 built (see [PHASE1.md](PHASE1.md), [PHASE2.md](PHASE2.md)); Phase 3 planned |
+| **Document version** | 1.3 (Updated as Phase 3 was built) |
+| **Status** | Phases 1, 2 and 3 built (see [PHASE1.md](PHASE1.md), [PHASE2.md](PHASE2.md), [PHASE3.md](PHASE3.md)) |
 | **Companion projects** | [*Engawa*](https://github.com/bowo-prasetyo/engawa) (縁側), [*Tsugite*](https://github.com/bowo-prasetyo/tsugite) (継手), and [*Ishizue*](https://github.com/bowo-prasetyo/ishizue) (礎) — part of the same open-source sanctuary suite |
 | **License** | MPL-2.0 |
 | **Target hosting** | GitHub Pages (static, client-only) |
 | **Core stack** | Vue 3 (Composition API), Vue Router (hash mode), Vite, IndexedDB, Service Worker (PWA) |
+
+### Changes in 1.3
+
+* Avenues carry four localized fields (`title`, `invitation`, `carry`, `atHome`) in one of four settings, and are validated like outward waymarks (§4.3, [PHASE3.md](PHASE3.md)).
+* The example file shared with Tsugite was written on Tsugite's side, which shipped first; `npm run validate:upstream` checks that both copies are byte-identical (§4.3).
 
 ### Changes in 1.2
 
@@ -377,7 +382,7 @@ tsumugi/
 │   ├── icon.svg, icon-*.png, apple-touch-icon.png, favicon.ico
 │   └── data/
 │       ├── waymarks.json         # curated paired inward/outward prompts (en, ja, id)
-│       ├── avenues.json          # Phase 3 timeless community & nature avenues (en, ja, id)
+│       ├── avenues.json          # Phase 3 timeless community & nature avenues (en, ja, id), four settings
 │       └── support.json          # synced copy of Engawa's file (§2.3); never edited here
 ├── src/
 │   ├── main.js, App.vue, router.js
@@ -391,11 +396,13 @@ tsumugi/
 │   │   ├── WaymarkCard.vue       # the paired inward/outward card
 │   │   ├── LogLock.vue           # optional Thread Log lock (after Engawa's JournalLock)
 │   │   ├── ThreadRhythm.vue      # Phase 2: the rhythm sentence and woven line
-│   │   └── OwnCards.vue          # Phase 2: make, edit and delete the visitor's own cards
+│   │   ├── OwnCards.vue          # Phase 2: make, edit and delete the visitor's own cards
+│   │   └── ForTsugite.vue        # Phase 3: choose entries and words, save the file for Tsugite
 │   ├── services/
 │   │   ├── storage.js            # IndexedDB "tsumugi" (threads, compass & waymarks stores) & migrations
 │   │   ├── cards.js              # Phase 2: the visitor's own cards: validation, deck shape
 │   │   ├── rhythm.js             # Phase 2: the words-only rhythm and the woven line
+│   │   ├── avenues.js            # Phase 3: loads avenues.json
 │   │   ├── settings.js           # localStorage, "tsumugi:" prefix only
 │   │   ├── clear.js              # prefix-only clear-all (§2.2)
 │   │   ├── exporter.js           # versioned JSON, Markdown & Phase 3 Tsugite fragment export
@@ -417,6 +424,8 @@ tsumugi/
 │   ├── storage.test.js           # stores, migrations, atomic Compass pinning, own cards
 │   ├── rhythm.test.js            # Phase 2: rhythm words, no numbers, the woven line
 │   ├── compass.test.js           # Phase 2: Compass page, pinned direction, own cards, About
+│   ├── avenues.test.js           # Phase 3: avenues.json rules, the page, the fixture check
+│   ├── for-tsugite.test.js       # Phase 3: choosing entries and words, the saved file
 │   ├── threads.test.js           # dimensionOf(), field limits
 │   ├── exporter.test.js          # JSON/Markdown export/import round trip & migrations
 │   ├── data.test.js              # waymarks.json shape, outwardAtHome present in every locale

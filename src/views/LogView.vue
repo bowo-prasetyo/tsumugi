@@ -11,6 +11,7 @@ import { MAX_FIELD_LENGTH, TEXT_FIELDS, ThreadTextError, dimensionOf } from '../
 import { findWaymark, loadDeck, strand } from '../services/waymarks.js'
 import LogLock from '../components/LogLock.vue'
 import DataPanel from '../components/DataPanel.vue'
+import ForTsugite from '../components/ForTsugite.vue'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -178,6 +179,7 @@ function showMessage(text) {
         </ol>
       </section>
 
+      <ForTsugite :threads="threads" @message="showMessage" />
       <LogLock @message="showMessage" />
       <DataPanel @changed="refresh" @message="showMessage" />
     </template>

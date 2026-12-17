@@ -29,13 +29,15 @@ describe('sibling links', () => {
     expect(siblingUrl('tsugite', 'fr')).toBe('https://bowo-prasetyo.github.io/tsugite/')
     expect(siblingUrl('ishizue', 'ja')).toBe('https://bowo-prasetyo.github.io/ishizue/ja/')
     expect(siblingUrl('tsumugi', 'id')).toBe('https://bowo-prasetyo.github.io/tsumugi/id/')
+    expect(siblingUrl('shikii', 'ja')).toBe('https://bowo-prasetyo.github.io/shikii/ja/')
+    expect(siblingUrl('shikii', 'en')).toBe('https://bowo-prasetyo.github.io/shikii/')
   })
 
   it.each([
     ['en', ''],
     ['ja', 'ja/'],
     ['id', 'id/'],
-  ])('About names all three siblings with a link each (%s)', async (lang, page) => {
+  ])('About names all four siblings with a link each (%s)', async (lang, page) => {
     locale.value = lang
     const w = await mountAbout()
     const links = w.findAll('.siblings a')
@@ -43,9 +45,11 @@ describe('sibling links', () => {
       `https://bowo-prasetyo.github.io/engawa/${page}`,
       `https://bowo-prasetyo.github.io/tsugite/${page}`,
       `https://bowo-prasetyo.github.io/ishizue/${page}`,
+      `https://bowo-prasetyo.github.io/shikii/${page}`,
     ])
     // Plain navigation: nothing opens a new window or reaches into the page.
     for (const a of links) expect(a.attributes('target')).toBeUndefined()
     expect(w.text()).toContain(lang === 'ja' ? '縁側' : 'Engawa')
+    expect(w.text()).toContain('敷居')
   })
 })

@@ -105,7 +105,7 @@ write(
     <text x="472" y="402" font-size="24" fill="${k.usuMurasaki}">${subtitle(id)}</text>
   </g>
   <path d="M472 452H1160" fill="none" stroke="${k.fuji}" stroke-width="3" stroke-linecap="round"/>
-  <text x="640" y="560" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="19" fill="${k.usuMurasaki}" letter-spacing="0.5">Paired waymarks  ·  Works offline  ·  No accounts, no tracking  ·  A sibling of Engawa 縁側, Tsugite 継手 and Ishizue 礎</text>
+  <text x="640" y="560" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="19" fill="${k.usuMurasaki}" letter-spacing="0.5">Paired waymarks  ·  Works offline  ·  No accounts, no tracking  ·  A sibling of Engawa, Tsugite, Ishizue and Shikii</text>
 </svg>
 `,
 )

@@ -1,6 +1,6 @@
 // "Clear all Tsumugi data" (design §2.2).
 //
-// Engawa, Tsugite and Ishizue live on the same origin and share IndexedDB,
+// Engawa, Tsugite, Ishizue and Shikii live on the same origin and share IndexedDB,
 // localStorage and Cache Storage with Tsumugi. So this removes only what is
 // Tsumugi's: never localStorage.clear(), never an unprefixed cache, never
 // Clear-Site-Data.

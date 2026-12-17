@@ -16,12 +16,13 @@ No accounts, no tracking, no streaks or scores. Everything stays in your browser
 
 ## The sanctuary suite
 
-Tsumugi is the fourth of four sibling apps, sharing one look, one set of privacy rules and one web address:
+Tsumugi is the fourth of five sibling apps, sharing one look, one set of privacy rules and one web address:
 
 * [Engawa 縁側](https://github.com/bowo-prasetyo/engawa): the veranda, for resting at the end of the day.
 * [Tsugite 継手](https://github.com/bowo-prasetyo/tsugite): the joinery, for binding small fragments into creative work.
 * [Ishizue 礎](https://github.com/bowo-prasetyo/ishizue): the foundation stone, for steadying yourself in loud moments.
 * **Tsumugi 紡ぎ**: the spun thread, for weaving reflection and care into daily life.
+* [Shikii 敷居](https://github.com/bowo-prasetyo/shikii): the sill at the doorway, for crossing into shared spaces with care.
 
 ## Inspiration
 

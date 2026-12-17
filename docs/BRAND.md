@@ -145,7 +145,7 @@ Shared with the siblings: **Shippori Mincho** (self-hosted subset, SIL OFL 1.1) 
 
 <img src="brand/social-preview.png" alt="Tsumugi's social preview: the mark, 紡ぎ Tsumugi, and the tagline in English, Japanese and Indonesian on deep purple" width="640" height="320" />
 
-**The social preview** is set on Koki-murasaki: Engawa's card is the night, Tsugite's the day, Ishizue's the ground under the garden, Tsumugi's the dye pot. It shows the mark, 紡ぎ Tsumugi, the subtitle of the page title in English, Japanese and Indonesian (read from `src/i18n`), a Fuji rule as calm as the thread's loose end, and four plain facts, one naming all three siblings. Everything sits inside the central 1200 × 628, so crops to 1.91 : 1 lose only ground. GitHub has no API for the repository's social preview: a maintainer uploads `docs/brand/social-preview.png` under **Settings → General → Social preview**.
+**The social preview** is set on Koki-murasaki: Engawa's card is the night, Tsugite's the day, Ishizue's the ground under the garden, Tsumugi's the dye pot. It shows the mark, 紡ぎ Tsumugi, the subtitle of the page title in English, Japanese and Indonesian (read from `src/i18n`), a Fuji rule as calm as the thread's loose end, and four plain facts, one naming all four siblings. Everything sits inside the central 1200 × 628, so crops to 1.91 : 1 lose only ground. GitHub has no API for the repository's social preview: a maintainer uploads `docs/brand/social-preview.png` under **Settings → General → Social preview**.
 
 ## 6. Voice, briefly
 

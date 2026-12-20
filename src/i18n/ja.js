@@ -268,6 +268,7 @@ export default {
       '継手用のファイルに入るのは、あなたが糸から選んだ言葉だけです。ファイルはあなた自身が持っていきます。',
     ],
     siblingsTitle: '同じ家の、ほかの部屋',
+    instruments: 'Instruments：Bowo Prasetyo のアプリ一覧',
     siblingsIntro: '紡ぎには、同じ心で作られ、同じように私的な四つのきょうだいがいます。それぞれ別のひとときのためのものです。',
     siblings: {
       engawa: { name: '縁側 Engawa', text: '一日の終わりに。自分だけの日記と、やさしい音の風景と、訪れた人が同じ呼吸を分かち合う茶室。' },

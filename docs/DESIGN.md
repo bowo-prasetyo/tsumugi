@@ -154,7 +154,7 @@ Tsumugi is one app with client-side language switching, so a crawler would see o
 * a `sitemap.xml` listing the three pages with their alternates.
 * a short introduction inside `<div id="app">` for crawlers that do not run JavaScript: `meta.title` as the one `<h1>`, the About page's opening and "what Tsumugi is, and is not", how it works, and plain links to the sibling apps and the other languages, all in the page's language (`PRERENDER`). The app replaces it when it starts.
 
-**Links crawlers can follow.** The language switcher is a `<select>` and the views are hash routes, so neither gives a crawler a link. The footer of every view (`SiteFooter.vue`), like the introduction, carries plain links to each language's page (with `hreflang`) and to the sibling apps in the page's language. A plain click on a language link switches in place, like the switcher.
+**Links crawlers can follow.** The language switcher is a `<select>` and the views are hash routes, so neither gives a crawler a link. The footer of every view (`SiteFooter.vue`), like the introduction, carries plain links to each language's page (with `hreflang`) and to the sibling apps in the page's language. A plain click on a language link switches in place, like the switcher. Below them is a link to Instruments, the page of all Bowo Prasetyo's apps, also in the page's language (`/projects/id/`, `/projects/ja/`, else `/projects/`), with no tracking or query parameters.
 
 Absolute URLs come from `package.json` `"homepage"`, or `TSUMUGI_SITE_URL` for a fork. Without either, the canonical, `hreflang` and Open Graph tags and the sitemap are left out, and everything else still works.
 

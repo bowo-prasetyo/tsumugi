@@ -268,6 +268,7 @@ export default {
       'Berkas untuk Tsugite hanya berisi kata-kata yang kamu pilih dari benangmu, dan kamu sendiri yang membawanya.',
     ],
     siblingsTitle: 'Ruang lain di rumah yang sama',
+    instruments: 'Instruments, semua aplikasi Bowo Prasetyo',
     siblingsIntro: 'Tsumugi punya empat saudara, dibuat dengan semangat yang sama dan sama pribadinya. Masing-masing untuk saat yang berbeda.',
     siblings: {
       engawa: { name: 'Engawa 縁側, beranda', text: 'Untuk penghujung hari: jurnal pribadi, lanskap suara yang lembut, dan rumah teh tempat para pengunjung bernapas dalam irama yang sama.' },
